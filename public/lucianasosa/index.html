@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" href="media/hero.jpg?v=2" as="image">
+<link rel="preload" href="media/hero.jpg?v=3" as="image">
 <style>
 :root{
   --olive:#7EA8ED;
@@ -100,7 +100,7 @@ main{position:relative;z-index:1;background:inherit}
 .hero__word{margin:2.5vh 0 0;font-family:var(--serif);font-weight:700;font-size:17vw;line-height:.86;letter-spacing:-.05em;white-space:nowrap;will-change:transform}
 .hero__word span{display:inline-block}
 .hero__sub{margin:3.4vh 0 0;font-size:14px;letter-spacing:.02em}
-.hero__media{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;overflow:hidden}
+.hero__media{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;overflow:hidden;will-change:transform;backface-visibility:hidden}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero__info{position:absolute;left:3.4vw;bottom:3.4vw;color:#F7F9FA;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero__foot{position:absolute;left:50%;z-index:1;display:flex;justify-content:space-between;gap:20px;font-size:13px;line-height:1.2;transform:translateX(-50%)}
@@ -120,8 +120,9 @@ main{position:relative;z-index:1;background:inherit}
 
 /* ===== Frase escalonada ===== */
 .statement{padding:22vh 0 18vh}
-.statement p{max-width:15em;font-family:var(--serif);font-size:clamp(34px,5vw,84px);font-weight:600;line-height:1.06;letter-spacing:-.035em;text-align:left}
+.statement p{max-width:none;font-family:var(--serif);font-size:clamp(32px,5.6vw,104px);font-weight:600;line-height:1.06;letter-spacing:-.035em;text-align:left}
 .statement .w{display:inline-block}
+.st-ic{display:inline-block;width:.82em;height:.82em;vertical-align:-.08em;fill:none;stroke:#FFFFFF;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== Foto que se abre ===== */
 
@@ -379,7 +380,7 @@ main{position:relative;z-index:1;background:inherit}
       <h1 class="hero__word" aria-label="Luciana Sosa, creadora de contenido UGC"><span>Luciana</span></h1>
       <p class="hero__sub">Contenido para tecnología, finanzas y lifestyle</p>
       <div class="hero__media">
-        <img src="media/hero.jpg?v=2" alt="Luciana Sosa con saco beige y camisa blanca, apoyada en una pared con luz de ventana" width="1600" height="892" fetchpriority="high">
+        <img src="media/hero.jpg?v=3" alt="Luciana Sosa con saco beige y camisa blanca, apoyada en una pared con luz de ventana" width="2000" height="1116" fetchpriority="high">
         <div class="hero__info">
           <div class="socials"><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube <svg class="arr"><use href="#arr"/></svg></a></div>
         </div>
@@ -391,7 +392,7 @@ main{position:relative;z-index:1;background:inherit}
   <!-- FRASE ESCALONADA -->
   <section class="statement" aria-label="Lo que hago" data-theme="dark">
     <div class="wrap">
-      <p class="reveal">Me gusta comunicar ideas en videos cortos que atrapan desde el primer segundo y hacen que la gente quiera saber más</p>
+      <p class="reveal">Me gusta comunicar ideas <svg class="st-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> en videos cortos <svg class="st-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z"/></svg> que atrapan desde el primer segundo <svg class="st-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> y hacen que la gente quiera saber más <svg class="st-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></p>
     </div>
   </section>
 
@@ -532,26 +533,26 @@ if (ok && !reduce) {
   /* Hero: el nombre entra desde abajo y la foto se aleja al bajar */
   // Portada: el cuadro de la foto se calcula debajo del subtítulo; con el scroll el recorte se abre hasta la pantalla completa
   const media = $('.hero__media'), stage = $('.hero__stage');
+  // Cuadro inicial grande con la misma proporción de la pantalla: así la foto crece solo con transform (scale),
+  // sin recalcular tamaño en cada cuadro, y no tiembla
   const box = () => {
     const W = stage.clientWidth, H = stage.clientHeight;
-    // Cuadro mediano y horizontal (como la foto); en celular, vertical
-    const top0 = $('.hero__sub').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + H * .04;
-    const room = H - top0 - H * .09;
-    let w = isMobile ? W * .7 : Math.min(W * .4, 620), h = isMobile ? w * 1.15 : w * .6;
-    if (h > room) { w *= room / h; h = room; }
-    return { W, H, w, h, top: top0 };
+    const top = $('.hero__sub').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + H * .04;
+    const room = H - top - H * .06;
+    let w = isMobile ? W * .86 : Math.min(W * .62, 980), h = w * H / W;
+    if (h > room) { h = room; w = h * W / H; }
+    return { W, H, w, h, top };
   };
-  // El marco de la foto crece de cuadro chico a pantalla completa (la foto se recorta con cover, así la cara siempre queda a la vista)
-  const fromBox = () => { const b = box(); return { left: (b.W - b.w) / 2, top: b.top, width: b.w, height: b.h }; };
+  const fromT = () => { const b = box(); return { x: (b.W - b.w) / 2, y: b.top, scale: b.w / b.W }; };
   const placeFoot = () => { const b = box(); const f = $('.hero__foot'); f.style.top = (b.top + b.h + 12) + 'px'; f.style.width = b.w + 'px'; };
-  gsap.set(media, fromBox()); placeFoot();
+  gsap.set(media, { transformOrigin: '0 0', force3D: true, ...fromT() }); placeFoot();
   addEventListener('resize', placeFoot);
   gsap.from('.hero__word span', { yPercent: 100, duration: 1.4, ease: 'expo.out', delay: .1 });
   gsap.from(['.hero__kicker', '.hero__sub', '.hero__foot'], { opacity: 0, y: 10, duration: 1, ease: 'power3.out', stagger: .08, delay: .4 });
   gsap.from(media, { opacity: 0, duration: 1, delay: .5 });
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }, defaults: { ease: 'none' } })
-    .fromTo(media, { left: () => fromBox().left, top: () => fromBox().top, width: () => fromBox().width, height: () => fromBox().height },
-      { left: 0, top: 0, width: () => stage.clientWidth, height: () => stage.clientHeight, duration: 1, ease: 'power2.inOut' }, 0)
+    .fromTo(media, { x: () => fromT().x, y: () => fromT().y, scale: () => fromT().scale },
+      { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
     .fromTo('.hero__media img', { scale: 1.15 }, { scale: 1, duration: 1 }, 0)
     .to(['.hero__kicker', '.hero__sub', '.hero__foot'], { opacity: 0, duration: .3 }, 0)
     .to('.hero__word', { yPercent: -10, duration: 1 }, 0)
@@ -559,7 +560,10 @@ if (ok && !reduce) {
 
   /* Frase: cada palabra pasa de tenue a crema con el scroll */
   $$('.reveal').forEach(st => {
-    st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+    // Palabras e íconos se encienden uno por uno (los íconos se conservan)
+    const parts = [];
+    st.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent.split(/\s+/).filter(Boolean).forEach(w => parts.push(`<span class="w">${w}</span>`)); else if (n.nodeType === 1) parts.push(`<span class="w">${n.outerHTML}</span>`); });
+    st.innerHTML = parts.join(' ');
     const words = $$('.w', st);
     gsap.set(words, { opacity: .14 });
     gsap.to(words, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: st, start: 'top 78%', end: 'bottom 50%', scrub: true } });
