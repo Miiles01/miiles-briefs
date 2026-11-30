@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" href="media/hero.jpg" as="image">
+<link rel="preload" href="media/hero.jpg?v=2" as="image">
 <style>
 :root{
   --olive:#7EA8ED;
@@ -108,7 +108,7 @@ main{position:relative;z-index:1;background:inherit}
   .hero{height:220vh}
   .hero__kicker{margin-top:max(110px,16vh)}
   .hero__word{font-size:21vw;margin-top:2vh}
-  .hero__media img{object-position:50% 18%}
+  .hero__media img{object-position:48% 20%}
   .hero__info{left:5vw;right:5vw;bottom:5vw}
 }
 .stats{display:flex;gap:26px;margin-top:22px}
@@ -379,7 +379,7 @@ main{position:relative;z-index:1;background:inherit}
       <h1 class="hero__word" aria-label="Luciana Sosa, creadora de contenido UGC"><span>Luciana</span></h1>
       <p class="hero__sub">Contenido para tecnología, finanzas y lifestyle</p>
       <div class="hero__media">
-        <img src="media/hero.jpg" alt="Luciana Sosa, creadora de contenido UGC" fetchpriority="high">
+        <img src="media/hero.jpg?v=2" alt="Luciana Sosa con saco beige y camisa blanca, apoyada en una pared con luz de ventana" width="1600" height="892" fetchpriority="high">
         <div class="hero__info">
           <div class="socials"><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube <svg class="arr"><use href="#arr"/></svg></a></div>
         </div>
@@ -534,13 +534,16 @@ if (ok && !reduce) {
   const media = $('.hero__media'), stage = $('.hero__stage');
   const box = () => {
     const W = stage.clientWidth, H = stage.clientHeight;
-    const size = Math.min(W * (isMobile ? .5 : .2), H * .3);
-    const top = Math.min($('.hero__sub').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + H * .04, H - size - H * .1);
-    return { W, H, size, top };
+    // Cuadro mediano y horizontal (como la foto); en celular, vertical
+    const top0 = $('.hero__sub').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + H * .04;
+    const room = H - top0 - H * .09;
+    let w = isMobile ? W * .7 : Math.min(W * .4, 620), h = isMobile ? w * 1.15 : w * .6;
+    if (h > room) { w *= room / h; h = room; }
+    return { W, H, w, h, top: top0 };
   };
   // El marco de la foto crece de cuadro chico a pantalla completa (la foto se recorta con cover, así la cara siempre queda a la vista)
-  const fromBox = () => { const b = box(); return { left: (b.W - b.size) / 2, top: b.top, width: b.size, height: b.size }; };
-  const placeFoot = () => { const b = box(); const f = $('.hero__foot'); f.style.top = (b.top + b.size + 12) + 'px'; f.style.width = b.size + 'px'; };
+  const fromBox = () => { const b = box(); return { left: (b.W - b.w) / 2, top: b.top, width: b.w, height: b.h }; };
+  const placeFoot = () => { const b = box(); const f = $('.hero__foot'); f.style.top = (b.top + b.h + 12) + 'px'; f.style.width = b.w + 'px'; };
   gsap.set(media, fromBox()); placeFoot();
   addEventListener('resize', placeFoot);
   gsap.from('.hero__word span', { yPercent: 100, duration: 1.4, ease: 'expo.out', delay: .1 });
