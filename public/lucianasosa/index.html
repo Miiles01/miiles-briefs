@@ -136,9 +136,10 @@ main{position:relative;z-index:1;background:inherit}
 /* Mi trabajo: tarjetas escalonadas en dos columnas, con nombre y datos (como los departamentos) */
 
 /* Marcas */
-.brands{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.brand__logo--big{height:clamp(30px,3.4vw,58px);width:calc(clamp(30px,3.4vw,58px) * var(--r));max-width:78%}
 .brand--solo{height:clamp(180px,26vw,340px)}
-.brand__word{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,84px);line-height:1;letter-spacing:-.04em;color:var(--cream);text-align:center;white-space:nowrap}
+.brand__word{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,62px);line-height:1;letter-spacing:-.04em;color:var(--cream);text-align:center;white-space:nowrap}
 .brand__note{position:absolute;left:24px;bottom:20px;font-size:13px;color:var(--cream-60)}
 .brand{position:relative}
 .brand{display:grid;place-items:center;height:130px;background:var(--cream-10);transition:background-color .4s}
@@ -312,7 +313,7 @@ main{position:relative;z-index:1;background:inherit}
 
 /* ===== Tablet ===== */
 @media (max-width:991px){
-  .brands{grid-template-columns:1fr 1fr}
+  .brands{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
   .about__img{max-width:520px}
   .f1{left:6%}.f2{right:6%}.f3{left:8%}.f4{right:6%}
@@ -426,6 +427,7 @@ main{position:relative;z-index:1;background:inherit}
       <div class="brands">
         <div class="brand brand--solo rv"><span class="brand__word">Vembit</span><span class="brand__note">Trading con IA · 2026</span></div>
         <div class="brand brand--solo rv"><span class="brand__word">C21 Inmoandes</span><span class="brand__note">Bienes raíces · 2026</span></div>
+        <div class="brand brand--solo rv"><span class="brand__logo brand__logo--big" role="img" aria-label="Miiles" style="--src:url(media/marcas/miiles.svg);--r:4.16"></span><span class="brand__note">Herramienta con IA para creadores · 2026</span></div>
       </div>
     </div>
   </section>
