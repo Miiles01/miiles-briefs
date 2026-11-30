@@ -38,7 +38,7 @@ export const VARIANTES: Record<StackVariant, Config> = {
   "02": { count: 6, cycle: 1.8, hold: 0.35, step: { x: 0, y: -80 }, shrink: 0.07, darken: 0.03, cardWidth: 640, exit: "baja" },
   "03": { count: 6, cycle: 1.4, hold: 0.3, step: { x: 0, y: 70 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "sube-escala" },
   "04": { count: 6, cycle: 1.4, hold: 0.3, step: { x: 0, y: -48 }, shrink: 0.06, darken: 0.03, cardWidth: 600, exit: "sube-escala" },
-  "05": { count: 6, cycle: 2.2, hold: 0.35, step: { x: 0, y: -120 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "cae", tilt: 3 },
+  "05": { count: 6, cycle: 2.2, hold: 0.35, step: { x: 0, y: -120 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "cae", tilt: 3, front: { x: 0, y: 50 } },   // la de enfrente casi al centro (la escalera sube por arriba)
   "06": { count: 6, cycle: 2.2, hold: 0.35, step: { x: 0, y: -100 }, shrink: 0.07, darken: 0.03, cardWidth: 460, exit: "cae" },
   "07": { count: 6, cycle: 1.0, hold: 0.15, step: { x: 0, y: -64 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "corte" },
   "08": { count: 8, cycle: 1.2, hold: 0.15, step: { x: 0, y: -46 }, shrink: 0.05, darken: 0.025, cardWidth: 600, exit: "corte" },
