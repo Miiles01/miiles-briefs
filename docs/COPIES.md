@@ -16,3 +16,22 @@ Textos aprobados por Manuel, listos para copiar y pegar. Cada copy lleva su nomb
 > Aquí puedes probarla directamente: https://miiles.app/es/
 >
 > Espero que te sirva mucho. Cualquier duda o comentario, escríbeme con confianza. 🙌
+
+---
+
+## Respuesta a prospectos de la campaña UGC
+
+- **Para qué:** DM de seguimiento a creadores que aplicaron a la campaña (p. ej. desde Collabify) y preguntan de qué trata. Cambia el nombre.
+- **Aprobado:** 2026-11-30
+
+> ¡Qué gusto, [nombre]! Te cuento rápido de qué trata 😊
+>
+> Miiles es una herramienta con IA para creadores: armas tu portafolio en minutos y lo tienes activo como página web, editas tus videos con animaciones listas y aprendes qué estrategias funcionan en cada red.
+>
+> La colaboración es así:
+> 1. Te registras gratis aquí: https://miiles.app/es/afiliados
+> 2. Te activamos el plan Pro gratis para que pruebes todo.
+> 3. Grabas un video UGC usando Miiles (por ejemplo, cómo armas tu portafolio) y lo publicas en tus redes.
+> 4. En la sección Afiliados creas tu link y ganas el 25 % de cada suscripción que llegue por él, sin límite.
+>
+> ¿Te late? Si quieres, te ayudo con la idea del video. 🙌
