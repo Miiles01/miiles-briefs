@@ -28,7 +28,7 @@ Textos aprobados por Manuel, listos para copiar y pegar. Cada copy lleva su nomb
 >
 > Miiles es una herramienta con IA para creadores: armas tu portafolio en minutos y aprendes qué estrategias funcionan en cada red en nuestra sección de monitoreo de redes sociales. Además, tenemos una forma nueva de editar videos con IA. Seguramente has visto todo el impacto que ha tenido la IA en la creación de contenido, ¿verdad? Justamente, nuestra herramienta busca que los creadores tengan esa misma capacidad para crear sin límites.
 >
-> Lo más importante:
+> Lo importante:
 > 1. Te puedes registrar gratis aquí: https://miiles.app/es/afiliados
 > 2. Activa tu plan Pro con el código 20CREATOR26.
 > 3. Buscamos un solo video UGC usando Miiles: por ejemplo, cómo armas tu portafolio, probando sus herramientas o lo que más te guste.
