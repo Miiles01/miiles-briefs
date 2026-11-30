@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" href="media/hero.jpg?v=3" as="image">
+<link rel="preload" href="media/hero.jpg?v=3" as="image" media="(min-width: 768px)">
+<link rel="preload" href="media/hero-m.jpg?v=1" as="image" media="(max-width: 767px)">
 <style>
 :root{
   --olive:#7EA8ED;
@@ -108,7 +109,7 @@ main{position:relative;z-index:1;background:inherit}
   .hero{height:220vh}
   .hero__kicker{margin-top:max(110px,16vh)}
   .hero__word{font-size:21vw;margin-top:2vh}
-  .hero__media img{object-position:48% 20%}
+  .hero__media img{object-position:50% 25%}
   .hero__info{left:5vw;right:5vw;bottom:5vw}
 }
 .stats{display:flex;gap:26px;margin-top:22px}
@@ -130,7 +131,7 @@ main{position:relative;z-index:1;background:inherit}
 .section{padding:18vh 0}
 .s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:8vh}
 .s-head .count{font-size:13px;padding:5px 8px;border-radius:2px;background:var(--cream-10)}
-.title{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.035em}
+.title{text-wrap:balance;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.035em}
 .title em{font-style:normal;color:var(--terra)}
 .lead{max-width:420px;font-size:17px;line-height:1.5;color:var(--cream-80)}
 
@@ -233,9 +234,12 @@ main{position:relative;z-index:1;background:inherit}
 @media (max-width:767px){
   .deck{height:520vh;margin-bottom:6vh}
   .deck__kicker{top:78px}
-  .deck__card{top:max(104px,14vh);width:min(58vw,33vh);max-width:none}
-  .deck__labels{top:auto;bottom:calc(16vh + 22vw + 14px)}
-  .deck__names{font-size:17vw;bottom:16vh}
+  /* Celular: tarjeta, etiqueta y nombre apilados y centrados (la etiqueta nunca toca el video) */
+  .deck__stage{--cw:min(62vw,33svh);--ch:calc(var(--cw) * 16 / 9);--top:calc(50% - (var(--ch) + 100px) / 2 + 24px)}
+  .deck__card{top:var(--top);width:var(--cw);max-width:none}
+  .deck__labels{left:0;right:0;top:calc(var(--top) + var(--ch) + 16px);bottom:auto;text-align:center}
+  .deck__label{left:0;right:0}
+  .deck__names{top:calc(var(--top) + var(--ch) + 44px);bottom:auto;font-size:15vw}
   .deck__go{width:44px;height:44px}
 }
 /* Precios */
@@ -290,7 +294,7 @@ main{position:relative;z-index:1;background:inherit}
   .plan{padding:24px 22px;border-radius:24px}
   .contact{padding:10vh 0 12vh}
   .link{grid-template-columns:1fr auto;gap:6px 14px;padding:18px 16px 18px 24px;border-radius:28px}
-  .link__v{font-size:clamp(20px,5.6vw,30px);overflow-wrap:normal;white-space:nowrap}
+  .link__v{font-size:clamp(14px,4.3vw,24px);overflow-wrap:normal;white-space:nowrap}
   .link__hint{display:none}
   .link__ic{grid-column:2;grid-row:1 / span 2;width:46px;height:46px}
 }
@@ -308,7 +312,16 @@ main{position:relative;z-index:1;background:inherit}
 .rw_nav{display:flex;justify-content:center;gap:4px;margin-top:28px}
 .rw_dot{position:relative;display:block;width:14px;height:20px;padding:0;border:0;background:none;cursor:pointer;opacity:.3}
 .rw_dot::before{content:"";position:absolute;top:50%;left:50%;width:calc(4px * var(--rw-dot,1));height:4px;margin-top:-2px;border-radius:999px;background:currentColor;transform:translateX(-50%)}
-@media (max-width:767px){ .rw_track{height:300vh} .rw_wheel{font-size:10.5vw} .rw_kicker{top:78px} }
+.niche-cards{display:none}
+@media (max-width:767px){
+  .rw_track{display:none}
+  .niche-cards{display:block;padding:12vh 5vw}
+  .niche-cards__title{margin:0 0 22px;font-family:var(--serif);font-weight:700;font-size:12vw;line-height:1;letter-spacing:-.035em}
+  .niche-cards__grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .niche-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:138px;padding:18px 16px;border-radius:18px;background:rgba(255,255,255,.2)}
+  .niche-card__ic{width:34px;height:34px;fill:none;stroke:#FFFFFF;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .niche-card span{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.1;letter-spacing:-.02em}
+}
 .rv{opacity:0;transform:translateY(30px)}
 .no-js .rv{opacity:1;transform:none}
 
@@ -330,7 +343,11 @@ main{position:relative;z-index:1;background:inherit}
   .statement{padding:14vh 0 12vh}
   .section{padding:12vh 0}
   .s-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:5vh}
-  .title{font-size:12vw}
+  .title{font-size:10vw}
+  /* Sin saltos forzados en celular: el navegador reparte las líneas parejas */
+  .title br,.foot__title br{display:none}
+  .title,.foot__title,.about__title,.niche-cards__title{text-wrap:balance}
+  .statement p,.about__text p{text-wrap:pretty}
   .brands{grid-template-columns:1fr}
   .cta{padding:14vh 0}
   .reviews{padding:12vh 0}
@@ -380,7 +397,7 @@ main{position:relative;z-index:1;background:inherit}
       <h1 class="hero__word" aria-label="Luciana Sosa, creadora de contenido UGC"><span>Luciana</span></h1>
       <p class="hero__sub">Contenido para tecnología, finanzas y lifestyle</p>
       <div class="hero__media">
-        <img src="media/hero.jpg?v=3" alt="Luciana Sosa con saco beige y camisa blanca, apoyada en una pared con luz de ventana" width="2000" height="1116" fetchpriority="high">
+        <picture><source media="(max-width: 767px)" srcset="media/hero-m.jpg?v=1" width="1320" height="2232"><img src="media/hero.jpg?v=3" alt="Luciana Sosa con saco beige y camisa blanca, apoyada en una pared con luz de ventana" width="2000" height="1116" fetchpriority="high"></picture>
         <div class="hero__info">
           <div class="socials"><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube <svg class="arr"><use href="#arr"/></svg></a></div>
         </div>
@@ -424,7 +441,7 @@ main{position:relative;z-index:1;background:inherit}
   <!-- MARCAS -->
   <section class="section" id="marcas" data-theme="dark">
     <div class="wrap">
-      <div class="s-head"><h2 class="title rv">Marcas con las que<br>he colaborado</h2></div>
+      <div class="s-head"><h2 class="title rv">Marcas con las que <br>he colaborado</h2></div>
       <div class="brands">
         <div class="brand brand--solo rv"><span class="brand__word">Vembit</span><span class="brand__note">Trading con IA · 2026</span></div>
         <div class="brand brand--solo rv"><span class="brand__word">C21 Inmoandes</span><span class="brand__note">Bienes raíces · 2026</span></div>
@@ -447,6 +464,17 @@ main{position:relative;z-index:1;background:inherit}
 
   <!-- NICHOS: rueda de palabras que gira con el scroll (Annnimate "Rotating words") -->
   <section class="niches-rw" id="nichos" data-theme="dark">
+    <div class="niche-cards" aria-label="Nichos">
+      <h2 class="niche-cards__title">Nichos</h2>
+      <div class="niche-cards__grid">
+      <div class="niche-card"><svg class="niche-card__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a1 1 0 0 1-.9 1.4H3.6a1 1 0 0 1-.9-1.4L4 16"/></svg><span>Tecnología</span></div>
+      <div class="niche-card"><svg class="niche-card__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span>Finanzas</span></div>
+      <div class="niche-card"><svg class="niche-card__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3a4 4 0 0 0-4-3.7z"/></svg><span>Gaming</span></div>
+      <div class="niche-card"><svg class="niche-card__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Bienes raíces</span></div>
+      <div class="niche-card"><svg class="niche-card__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg><span>Educación</span></div>
+      <div class="niche-card"><svg class="niche-card__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Lifestyle</span></div>
+      </div>
+    </div>
     <div class="rw_track" data-anm-rw-track>
       <div class="rw_stage">
         <h2 class="rw_kicker">Nichos</h2>
@@ -485,7 +513,7 @@ main{position:relative;z-index:1;background:inherit}
 <footer class="foot">
   <div class="foot__cta">
     <p class="foot__kicker"><span class="dot" aria-hidden="true"></span>Agenda abierta para nuevas marcas</p>
-    <h2 class="foot__title">¿Tu marca necesita<br>su próximo video?</h2>
+    <h2 class="foot__title">¿Tu marca necesita <br>su próximo video?</h2>
     <a class="foot__btn" href="https://wa.me/5492612740142?text=Hola%20Luciana%2C%20vi%20tu%20portafolio%20y%20quiero%20hacer%20un%20video%20con%20vos" target="_blank" rel="noopener"><span>Hablemos por WhatsApp</span><span class="foot__btn-ic" aria-hidden="true"><svg class="arr"><use href="#arr"/></svg></span></a>
   </div>
   <p class="foot__name" aria-hidden="true">Luciana</p>
@@ -495,6 +523,8 @@ main{position:relative;z-index:1;background:inherit}
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
+<script>/* En celular los nichos son tarjetas: la rueda no se inicia */
+if (matchMedia('(max-width: 767px)').matches) document.querySelectorAll('[data-anm-rotating-words]').forEach(e => e.removeAttribute('data-anm-rotating-words'));</script>
 <script src="js/rotating-words.js?v=2"></script>
 <script>
 const $ = (s, c = document) => c.querySelector(s);
@@ -553,7 +583,7 @@ if (ok && !reduce) {
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }, defaults: { ease: 'none' } })
     .fromTo(media, { x: () => fromT().x, y: () => fromT().y, scale: () => fromT().scale },
       { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
-    .fromTo('.hero__media img', { scale: 1.15 }, { scale: 1, duration: 1 }, 0)
+    .fromTo('.hero__media img', { scale: isMobile ? 1.04 : 1.12 }, { scale: 1, duration: 1 }, 0)
     .to(['.hero__kicker', '.hero__sub', '.hero__foot'], { opacity: 0, duration: .3 }, 0)
     .to('.hero__word', { yPercent: -10, duration: 1 }, 0)
     .to('.hero__info', { opacity: 1, duration: .25 }, .85);
