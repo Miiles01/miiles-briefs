@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="es" class="is-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luciana Sosa · Creadora de contenido UGC | Portafolio</title>
+<meta name="description" content="Luciana Sosa, creadora de contenido UGC en Argentina. Videos cortos para marcas de tecnología, finanzas, gaming, bienes raíces, educación y lifestyle.">
+<link rel="canonical" href="https://wearemiiles.com/lucianasosa/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://wearemiiles.com/lucianasosa/">
+<meta property="og:title" content="Luciana Sosa · Creadora de contenido UGC">
+<meta property="og:description" content="Videos UGC para tecnología, finanzas, gaming, bienes raíces, educación y lifestyle.">
+<meta property="og:image" content="https://wearemiiles.com/lucianasosa/media/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5E0C0C">
+<link rel="icon" href="/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Luciana Sosa","jobTitle":"Creadora de contenido UGC","url":"https://wearemiiles.com/lucianasosa/","image":"https://wearemiiles.com/lucianasosa/media/hero.jpg","email":"mailto:lucianagsosa41@gmail.com","knowsAbout":["Tecnología","Finanzas","Gaming","Bienes raíces","Educación","Lifestyle"],"sameAs":["https://www.instagram.com/lucisossa/","https://www.tiktok.com/@luciisosaaa","https://www.youtube.com/@lucianasosa2699"]}
+</script>
+
+<!--
+  Portafolio UGC real de Luciana Sosa (no es parte de la librería de plantillas).
+  Basado en la plantilla UGC V24. Colores de su marca: vino #5E0C0C, azul #7EA8ED, blanco #F7F9FA.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="media/hero.jpg" as="image">
+<style>
+:root{
+  --olive:#5E0C0C;
+  --cream:#F7F9FA;
+  --cream-80:rgba(247,249,250,.8);
+  --cream-60:rgba(247,249,250,.6);
+  --cream-10:rgba(247,249,250,.08);
+  --terra:#7EA8ED;
+  --rust:#5E0C0C;
+  --serif:'Syne',var(--sans);
+  --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--olive);overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--olive);color:var(--cream);transition:background-color .7s ease,color .7s ease;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,video{display:block;max-width:100%}
+::selection{background:var(--terra);color:var(--cream)}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 3.4vw}
+.arr{width:.72em;height:.72em;flex:none}
+
+/* Cambio de fondo con el scroll: en secciones claras se invierten verde y crema */
+html.is-light{--olive:#F7F9FA;--cream:#5E0C0C;--cream-80:rgba(94,12,12,.75);--cream-60:rgba(94,12,12,.58);--cream-10:rgba(94,12,12,.06)}
+main{position:relative;z-index:1;background:inherit}
+.section,.statement,.contact,.prices{transition:color .7s ease}
+
+/* Botones (como la referencia: rectángulo crema con flecha) */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--cream);color:var(--olive);font-size:16px;line-height:1;transition:background-color .3s,color .3s}
+.btn:hover{background:var(--terra);color:var(--cream)}
+.btn.is-terra{background:var(--terra);color:var(--cream)}
+.btn.is-terra:hover{background:var(--cream);color:var(--olive)}
+
+/* ===== Nav ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:26px 3.4vw;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav__logo{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1;letter-spacing:-.03em;opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s}
+.nav.is-scrolled .nav__logo{opacity:1;transform:none}
+.nav__right{display:flex;align-items:center;gap:0}
+.nav__links{display:flex;align-items:center;gap:2px;padding:4px 6px;border-radius:999px;background:rgba(255,255,255,.72);color:#5E0C0C;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav__links a{padding:6px 12px;font-size:16px;border-radius:999px;transition:color .3s}
+.nav__links a:hover{color:var(--terra)}
+.nav__right .btn{margin-left:6px}
+.menu-btn{display:none;padding:9px 14px;border:0;border-radius:2px;background:var(--cream);color:var(--olive);font-size:15px;cursor:pointer}
+
+/* Menú móvil: panel a media pantalla con botón Cerrar */
+.panel{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s linear .8s}
+.panel.is-open{visibility:visible;transition:visibility 0s}
+.panel__overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .6s}
+.panel.is-open .panel__overlay{opacity:1}
+.panel__box{position:absolute;top:0;right:0;bottom:0;width:min(86vw,360px);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:90px 28px 40px;background:var(--olive);transform:translateX(100%);transition:transform .8s var(--ease)}
+.panel.is-open .panel__box{transform:none}
+.panel__box a.go{font-family:var(--serif);font-weight:700;font-size:38px;line-height:1.2;letter-spacing:-.04em}
+.panel__close{position:absolute;top:22px;right:22px;padding:10px 16px;border:0;border-radius:2px;background:var(--cream);color:var(--olive);font-size:14px;cursor:pointer}
+.panel__social{display:flex;gap:20px;margin-top:30px;font-size:15px;color:var(--cream-80)}
+.panel__social a{display:inline-flex;align-items:center;gap:6px}
+
+/* ===== Hero ===== */
+@media (max-width:767px){
+}
+/* Inicio: título gigante y foto que crece */
+.hero{position:relative;height:260vh;color:#7EA8ED}
+.hero__stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.hero__kicker{margin:max(96px,12vh) 0 0;font-size:14px;letter-spacing:.02em}
+.hero__word{margin:2.5vh 0 0;font-family:var(--serif);font-weight:700;font-size:17vw;line-height:.86;letter-spacing:-.05em;white-space:nowrap;will-change:transform}
+.hero__word span{display:inline-block}
+.hero__sub{margin:3.4vh 0 0;font-size:14px;letter-spacing:.02em}
+.hero__media{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;overflow:hidden}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero__info{position:absolute;left:3.4vw;bottom:3.4vw;color:#F7F9FA;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero__foot{position:absolute;left:50%;z-index:1;display:flex;justify-content:space-between;gap:20px;font-size:13px;line-height:1.2;transform:translateX(-50%)}
+@media (max-width:767px){
+  .hero{height:220vh}
+  .hero__kicker{margin-top:max(110px,16vh)}
+  .hero__word{font-size:21vw;margin-top:2vh}
+  .hero__media img{object-position:50% 18%}
+  .hero__info{left:5vw;right:5vw;bottom:5vw}
+}
+.stats{display:flex;gap:26px;margin-top:22px}
+.stats b{display:block;font-family:var(--serif);font-size:34px;font-weight:400;line-height:1}
+.stats span{font-size:13px;color:var(--cream-80)}
+.socials{display:flex;gap:16px;margin-top:18px;font-size:15px}
+.socials a{display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid transparent;transition:border-color .3s}
+.socials a:hover{border-color:currentColor}
+
+/* ===== Frase escalonada ===== */
+.statement{padding:22vh 0 18vh}
+.statement p{max-width:15em;font-family:var(--serif);font-size:clamp(34px,5vw,84px);font-weight:600;line-height:1.06;letter-spacing:-.035em;text-align:left}
+.statement .w{display:inline-block}
+
+/* ===== Foto que se abre ===== */
+
+/* ===== Secciones ===== */
+.section{padding:18vh 0}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:8vh}
+.s-head .count{font-size:13px;padding:5px 8px;border-radius:2px;background:var(--cream-10)}
+.title{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.035em}
+.title em{font-style:normal;color:var(--terra)}
+.lead{max-width:420px;font-size:17px;line-height:1.5;color:var(--cream-80)}
+
+/* Mi trabajo: tarjetas escalonadas en dos columnas, con nombre y datos (como los departamentos) */
+
+/* Marcas */
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.brand--solo{height:clamp(180px,26vw,340px)}
+.brand__word{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,84px);line-height:1;letter-spacing:-.04em;color:var(--cream);text-align:center;white-space:nowrap}
+.brand__note{position:absolute;left:24px;bottom:20px;font-size:13px;color:var(--cream-60)}
+.brand{position:relative}
+.brand{display:grid;place-items:center;height:130px;background:var(--cream-10);transition:background-color .4s}
+.brand:hover{background:rgba(126,168,237,.22)}
+.brand__logo{display:block;height:28px;width:calc(28px * var(--r));max-width:70%;background:var(--cream);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+
+/* Nichos */
+
+/* CTA */
+.cta{position:relative;padding:20vh 0;text-align:center;background:var(--rust);overflow:hidden}
+.cta .title{max-width:13em;margin:0 auto;color:#fff0ca}
+.cta .title em{color:#0e1201}
+.cta p{margin:24px auto 0;max-width:460px;color:rgba(255,240,202,.8)}
+.cta .btn{margin-top:34px}
+
+/* Sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:end}
+.about__title{max-width:15em;font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.8vw,80px);line-height:1.06;letter-spacing:-.035em;text-align:left}
+.about__img{aspect-ratio:4/5;overflow:hidden}
+.about__img img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.about__text{display:flex;flex-direction:column;gap:18px;max-width:560px;margin-top:6vh}
+.about__text p{font-size:17px;line-height:1.55;color:var(--cream-80)}
+.about__text .btn{align-self:flex-start;margin-top:8px}
+
+
+/* Testimonios en crema (como Casa Momo): título gigante que corre y banda de reseñas automática (sin estrellas) */
+.reviews{padding:16vh 0;color:var(--cream);overflow:hidden;transition:color .7s ease}
+.reviews__title{overflow:hidden;margin-bottom:9vh}
+.reviews__track{display:flex;width:max-content;will-change:transform}
+.rt{display:inline-flex;align-items:flex-start;gap:.15em;padding-right:.5em;font-family:var(--sans);font-size:clamp(64px,8.5vw,140px);font-weight:400;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.rt sup{display:inline-grid;place-items:center;min-width:1.4em;padding:.15em .3em;margin-top:.25em;border-radius:3px;background:rgba(188,111,69,.12);color:var(--terra);font-size:.2em;letter-spacing:0;line-height:1}
+.reviews__row{overflow:hidden}
+.reviews__belt{display:flex;gap:16px;width:max-content;padding-left:16px;animation:belt 60s linear infinite}
+.reviews__row:hover .reviews__belt{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.review{display:flex;flex-direction:column;width:min(560px,82vw);min-height:420px;margin:0;padding:34px 40px 36px;border-radius:24px;background:var(--cream-10);transition:background-color .7s ease}
+.review__top{display:flex;justify-content:space-between;align-items:center}
+.review__logo{display:block;height:20px;width:calc(20px * var(--r));max-width:130px;background:var(--rust);-webkit-mask:var(--src) left center/contain no-repeat;mask:var(--src) left center/contain no-repeat}
+.review__tag{font-size:14px;color:var(--cream-60)}
+.review blockquote{flex:1;margin-top:30px;font-size:clamp(19px,1.6vw,24px);line-height:1.38;letter-spacing:-.01em}
+.review figcaption{display:flex;align-items:center;gap:12px;margin-top:30px}
+.review figcaption img{width:44px;height:44px;border-radius:3px;object-fit:cover}
+.review figcaption b{display:block;font-weight:400;font-size:17px}
+.review figcaption span span{font-size:13px;color:var(--cream-60)}
+
+/* Frase final con fotos flotantes y dibujo de línea */
+.f1{left:16%;top:18%;width:140px;aspect-ratio:4/5;transform:rotate(-6deg)}
+.f2{right:18%;top:14%;width:120px;aspect-ratio:1;transform:rotate(5deg)}
+.f3{left:22%;bottom:16%;width:170px;aspect-ratio:5/4;transform:rotate(4deg)}
+.f4{right:14%;bottom:12%;width:150px;aspect-ratio:4/5;transform:rotate(-4deg)}
+.f5{left:46%;top:10%;width:90px;aspect-ratio:4/5;transform:rotate(2deg)}
+
+/* Contacto + footer */
+.foot{position:relative;background:#7EA8ED;color:#5E0C0C;overflow:hidden}
+@media (min-width:768px){ .foot{position:fixed;left:0;right:0;bottom:0;z-index:0} }
+.foot__cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;padding:14vh 3.4vw 0}
+.foot__col{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:18px}
+.foot__col.is-right{align-items:flex-end;text-align:right}
+.foot__col a{transition:opacity .3s}
+.foot__col a:hover{opacity:.65}
+.foot__tag{margin-bottom:12px;padding:3px 7px;border-radius:2px;background:rgba(94,12,12,.1);font-size:12px}
+.foot__name{margin-top:6vh;font-family:var(--serif);font-weight:700;font-size:20vw;line-height:.85;letter-spacing:-.05em;text-align:center;white-space:nowrap;will-change:transform}
+.foot__bottom{display:flex;justify-content:space-between;gap:20px;padding:22px 3.4vw 30px;font-size:13px;color:rgba(94,12,12,.75)}
+
+
+/* Mi trabajo: baraja de fotos */
+#trabajo{padding-top:0}
+.deck{position:relative;height:620vh;margin-bottom:12vh}
+.deck__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1600px;color:var(--cream);transition:color .7s}
+.deck__kicker{position:absolute;left:3.4vw;top:max(110px,14vh);margin:0;font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:0}
+.deck__labels{position:absolute;left:3.4vw;top:50%;font-size:13px;line-height:1.3}
+.deck__label{position:absolute;left:0;top:0;white-space:nowrap}
+.deck__label{opacity:0}
+.deck__label:first-child{opacity:1}
+.deck__card{position:absolute;left:50%;top:9vh;z-index:2;width:44vh;max-width:40vw;aspect-ratio:9/16;transform:translateX(-50%)}
+.deck__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;backface-visibility:hidden}
+.deck__go{position:absolute;right:14px;bottom:14px;z-index:9;border:0;cursor:pointer;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#5E0C0C;transform:translateZ(1px);transition:transform .3s}
+.deck__go .arr{width:16px;height:16px}
+.deck__go:hover{transform:translateZ(1px) scale(1.08)}
+.deck__names{position:absolute;left:0;right:0;bottom:-.06em;height:1em;font-family:var(--serif);font-weight:700;font-size:clamp(100px,13vw,220px);line-height:.9;letter-spacing:-.05em;pointer-events:none;z-index:1}
+.deck__name{position:absolute;left:0;bottom:0;margin:0;white-space:nowrap;will-change:transform,opacity}
+.deck__name span{display:inline-block}
+.deck__name{opacity:0}
+.deck__name:first-child{opacity:1}
+.no-deck .deck{height:auto}
+.no-deck .deck__stage{position:relative}
+@media (max-width:767px){
+  .deck{height:520vh;margin-bottom:6vh}
+  .deck__kicker{top:78px}
+  .deck__card{top:max(104px,14vh);width:min(58vw,33vh);max-width:none}
+  .deck__labels{top:auto;bottom:calc(16vh + 22vw + 14px)}
+  .deck__names{font-size:22vw;bottom:16vh}
+  .deck__go{width:44px;height:44px}
+}
+/* Precios */
+.prices{padding:18vh 0 12vh}
+.prices__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:7vh}
+.prices__head p{max-width:330px;font-size:15px;color:var(--cream-60)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 30px 32px;border-radius:28px;background:var(--cream-10);transition:transform .4s var(--ease)}
+.plan:hover{transform:translateY(-6px)}
+.plan.is-hot{background:#bc6f45;color:#fff0ca}
+.plan__tag{align-self:flex-start;padding:6px 12px;border-radius:999px;font-size:12px;background:var(--cream-10)}
+.plan.is-hot .plan__tag{background:rgba(255,240,202,.18)}
+.plan__name{margin:26px 0 0;font-family:var(--sans);font-weight:400;font-size:22px;letter-spacing:-.02em}
+.plan__price{margin:6px 0 24px;font-family:var(--serif);font-size:clamp(64px,6.4vw,104px);line-height:.95;letter-spacing:-.02em}
+.plan__price small{font-size:.45em;vertical-align:.8em;margin-right:2px}
+.plan__price span{font-family:var(--sans);font-size:15px;letter-spacing:0;margin-left:6px;opacity:.7}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.35;flex:1}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:6px;height:6px;margin-top:.5em;border-radius:50%;background:currentColor;opacity:.6}
+.plan__btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:999px;background:var(--cream);color:var(--olive);font-size:15px;transition:background-color .3s,color .3s}
+.plan__btn:hover{background:#bc6f45;color:#fff0ca}
+.plan.is-hot .plan__btn{background:#0e1201;color:#fff0ca}
+.plan.is-hot .plan__btn:hover{background:#fff0ca;color:#0e1201}
+.extras{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.extras__t{margin-right:8px;font-size:14px;color:var(--cream-60)}
+.extra{padding:9px 14px;border-radius:999px;background:var(--cream-10);font-size:14px}
+.extra b{font-weight:400;color:#bc6f45;margin-left:4px}
+
+/* Contacto */
+.contact{padding:14vh 0 16vh}
+.contact__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:6vh}
+.contact__note{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--cream-80)}
+.dot{width:9px;height:9px;border-radius:50%;background:#7fbf6a;box-shadow:0 0 0 0 rgba(127,191,106,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(127,191,106,0)}100%{box-shadow:0 0 0 0 rgba(127,191,106,0)}}
+.links{display:flex;flex-direction:column;gap:10px}
+.link{position:relative;isolation:isolate;display:grid;grid-template-columns:160px 1fr auto auto;align-items:center;gap:24px;width:100%;padding:22px 22px 22px 34px;border:0;border-radius:999px;background:var(--cream-10);color:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:color .45s var(--ease)}
+.link::before{content:"";position:absolute;inset:0;z-index:-1;background:#7EA8ED;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.link:hover{color:#5E0C0C}
+.link:hover::before{transform:scaleX(1)}
+.link__k{font-size:14px;opacity:.7}
+.link__v{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,62px);line-height:1;letter-spacing:-.04em;overflow-wrap:anywhere;transition:transform .55s var(--ease)}
+.link:hover .link__v{transform:translateX(14px)}
+.link__hint{font-size:14px;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.link:hover .link__hint{opacity:.85;transform:none}
+.link__ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--cream);color:var(--olive);transition:transform .55s var(--ease),background-color .4s,color .4s}
+.link__ic .arr{width:18px;height:18px}
+.link:hover .link__ic{transform:rotate(45deg);background:#5E0C0C;color:#F7F9FA}
+@media (max-width:767px){
+  .prices{padding:12vh 0 8vh}
+  .prices__head,.contact__head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:5vh}
+  .plans{grid-template-columns:1fr}
+  .plan{padding:24px 22px;border-radius:24px}
+  .contact{padding:10vh 0 12vh}
+  .link{grid-template-columns:1fr auto;gap:6px 14px;padding:18px 16px 18px 24px;border-radius:28px}
+  .link__v{font-size:clamp(20px,5.6vw,30px);overflow-wrap:normal;white-space:nowrap}
+  .link__hint{display:none}
+  .link__ic{grid-column:2;grid-row:1 / span 2;width:46px;height:46px}
+}
+/* Nichos: rueda de palabras */
+.niches-rw{position:relative;color:var(--cream);transition:color .7s}
+.rw_track{height:300vh}
+.rw_stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 3.4vw;overflow:hidden}
+.rw_kicker{position:absolute;left:3.4vw;top:max(110px,14vh);margin:0;font-family:var(--sans);font-weight:400;font-size:14px}
+.rw_wheel{position:relative;width:100%;font-family:var(--serif);font-size:clamp(48px,6.6vw,118px);line-height:1.05;-webkit-font-smoothing:antialiased}
+.rw_list{margin:0;padding:0;list-style:none;text-align:center}
+.rw_item{font-weight:700;letter-spacing:-.035em;white-space:nowrap}
+.rw_is-built .rw_list{position:relative;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent)}
+.rw_is-built .rw_item{position:absolute;top:50%;left:50%;backface-visibility:hidden;will-change:transform,opacity}
+.rw_nav{display:flex;justify-content:center;gap:4px;margin-top:28px}
+.rw_dot{position:relative;display:block;width:14px;height:20px;padding:0;border:0;background:none;cursor:pointer;opacity:.3}
+.rw_dot::before{content:"";position:absolute;top:50%;left:50%;width:calc(4px * var(--rw-dot,1));height:4px;margin-top:-2px;border-radius:999px;background:currentColor;transform:translateX(-50%)}
+@media (max-width:767px){ .rw_track{height:300vh} .rw_wheel{font-size:10.5vw} .rw_kicker{top:78px} }
+.rv{opacity:0;transform:translateY(30px)}
+.no-js .rv{opacity:1;transform:none}
+
+/* ===== Tablet ===== */
+@media (max-width:991px){
+  .brands{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .about__img{max-width:520px}
+  .f1{left:6%}.f2{right:6%}.f3{left:8%}.f4{right:6%}
+}
+/* ===== Móvil ===== */
+@media (max-width:767px){
+  .nav{padding:max(16px,env(safe-area-inset-top)) 5vw 14px}
+  .nav__logo{font-size:28px}
+  .nav__links,.nav__right .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .wrap{padding:0 5vw}
+  .stats{gap:20px}.stats b{font-size:28px}
+  .statement{padding:14vh 0 12vh}
+  .section{padding:12vh 0}
+  .s-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:5vh}
+  .title{font-size:12vw}
+  .brands{grid-template-columns:1fr}
+  .cta{padding:14vh 0}
+  .reviews{padding:12vh 0}
+  .review{min-height:0;padding:26px 24px 28px}
+  .reviews__belt{animation-duration:45s}
+  .foot__cols{grid-template-columns:1fr 1fr;padding:10vh 5vw 0}
+  .foot__col.is-right{grid-column:1/-1;align-items:flex-start;text-align:left}
+  .foot__name{font-size:21vw;margin-top:6vh}
+  .foot__bottom{flex-direction:column;align-items:center;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="arr" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="nav" aria-label="Principal">
+  <a href="#inicio" class="nav__logo go">Luciana</a>
+  <div class="nav__right">
+    <div class="nav__links"><a href="#trabajo" class="go">Trabajo</a><a href="#sobre-mi" class="go">Sobre mí</a><a href="#contacto" class="go">Contacto</a></div>
+    <a class="btn" href="https://wa.me/5492612740142" target="_blank" rel="noopener">Escríbeme <svg class="arr"><use href="#arr"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menú</button>
+  </div>
+</nav>
+
+<div class="panel" id="panel" aria-hidden="true">
+  <div class="panel__overlay"></div>
+  <div class="panel__box">
+    <button class="panel__close" type="button">Cerrar ×</button>
+    <a href="#trabajo" class="go">Trabajo</a>
+    <a href="#marcas" class="go">Marcas</a>
+    <a href="#nichos" class="go">Nichos</a>
+    <a href="#sobre-mi" class="go">Sobre mí</a>
+    <a href="#contacto" class="go">Contacto</a>
+    <div class="panel__social"><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube <svg class="arr"><use href="#arr"/></svg></a></div>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <!-- INICIO (referencia "Corcela"): título gigante en crema y una foto chica al centro que con el scroll crece hasta cubrir la pantalla -->
+  <header class="hero" id="inicio" data-theme="light">
+    <div class="hero__stage">
+      <p class="hero__kicker">Portafolio UGC</p>
+      <h1 class="hero__word" aria-label="Luciana Sosa, creadora de contenido UGC"><span>Luciana</span></h1>
+      <p class="hero__sub">Contenido para tecnología, finanzas y lifestyle</p>
+      <div class="hero__media">
+        <img src="media/hero.jpg" alt="Luciana Sosa, creadora de contenido UGC" fetchpriority="high">
+        <div class="hero__info">
+          <div class="socials"><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok <svg class="arr"><use href="#arr"/></svg></a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube <svg class="arr"><use href="#arr"/></svg></a></div>
+        </div>
+      </div>
+      <div class="hero__foot"><span>Creadora UGC · Argentina</span><span>©2026</span></div>
+    </div>
+  </header>
+
+  <!-- FRASE ESCALONADA -->
+  <section class="statement" aria-label="Lo que hago" data-theme="dark">
+    <div class="wrap">
+      <p class="reveal">Me gusta comunicar ideas en videos cortos que atrapan desde el primer segundo y hacen que la gente quiera saber más</p>
+    </div>
+  </section>
+
+
+
+  <!-- MI TRABAJO -->
+  <section class="section" id="trabajo" data-theme="light">
+    <!-- Mi trabajo (inspirado en perappelgren.de): las fotos suben una sobre otra hasta formar la tarjeta, el nombre gigante
+         corre de lado y con el scroll la tarjeta se voltea como página y deja ver la siguiente -->
+    <div class="deck" aria-label="Mi trabajo">
+      <div class="deck__stage">
+        <h2 class="deck__kicker">Mi trabajo</h2>
+        <div class="deck__labels" aria-hidden="true"><span class="deck__label">AI trading · Vembit · 2026</span><span class="deck__label">Bienes raíces · C21 Inmoandes · 2026</span><span class="deck__label">Lifestyle · Instagram · 2026</span></div>
+        <div class="deck__card">
+          <video class="deck__img" data-i="2" src="media/video-3.mp4" poster="media/poster-3.jpg" muted loop playsinline preload="none" aria-label="Reel de Luciana: estudiante que construye la vida que quiere"></video>
+          <video class="deck__img" data-i="1" src="media/video-2.mp4" poster="media/poster-2.jpg" muted loop playsinline preload="none" aria-label="Video UGC de Luciana para C21 Inmoandes sobre propiedades en pozo"></video>
+          <video class="deck__img" data-i="0" src="media/video-1.mp4" poster="media/poster-1.jpg" muted loop playsinline preload="none" aria-label="Video UGC de Luciana para Vembit sobre trading con IA"></video>
+          <button class="deck__go" type="button" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/><path class="snd-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" style="display:none"/></svg></button>
+        </div>
+        <div class="deck__names" aria-hidden="true">
+          <p class="deck__name"><span>Vembit&nbsp; Vembit&nbsp; Vembit&nbsp; Vembit&nbsp;</span></p>
+          <p class="deck__name"><span>C21 Inmoandes&nbsp; C21 Inmoandes&nbsp; C21 Inmoandes&nbsp;</span></p>
+          <p class="deck__name"><span>Lifestyle&nbsp; Lifestyle&nbsp; Lifestyle&nbsp; Lifestyle&nbsp;</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCAS -->
+  <section class="section" id="marcas" data-theme="dark">
+    <div class="wrap">
+      <div class="s-head"><h2 class="title rv">Marcas con las que<br>he colaborado</h2></div>
+      <div class="brands">
+        <div class="brand brand--solo rv"><span class="brand__word">Vembit</span><span class="brand__note">Trading con IA · 2026</span></div>
+        <div class="brand brand--solo rv"><span class="brand__word">C21 Inmoandes</span><span class="brand__note">Bienes raíces · 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NICHOS: rueda de palabras que gira con el scroll (Annnimate "Rotating words") -->
+  <section class="niches-rw" id="nichos" data-theme="dark">
+    <div class="rw_track" data-anm-rw-track>
+      <div class="rw_stage">
+        <h2 class="rw_kicker">Nichos</h2>
+        <div class="rw_wheel" data-anm-rotating-words data-anm-scrub="true" data-anm-step="18" data-anm-hold="0" data-anm-nav="true" data-anm-blur="6">
+          <ul class="rw_list" data-anm-rw-list>
+          <li class="rw_item">Tecnología</li>
+          <li class="rw_item">Finanzas</li>
+          <li class="rw_item">Gaming</li>
+          <li class="rw_item">Bienes raíces</li>
+          <li class="rw_item">Educación</li>
+          <li class="rw_item">Lifestyle</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="section" id="sobre-mi" data-theme="light">
+    <div class="wrap">
+      <h2 class="about__title reveal">Soy Luciana y hago videos UGC que explican tu producto de forma simple, cercana y con ganas de verlo hasta el final</h2>
+      <div class="about__text">
+        <p class="rv">Disfruto crear videos, comunicar ideas y aprender de marketing digital. Mi reto favorito es encontrar formas creativas de captar la atención y mejorar el rendimiento de cada video.</p>
+        <p class="rv">Hoy busco seguir creciendo como creadora y colaborar con nuevas marcas.</p>
+        <a class="btn rv" href="https://wa.me/5492612740142" target="_blank" rel="noopener">Trabajemos juntos <svg class="arr"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO: filas gigantes con relleno terracota que barre al pasar el cursor -->
+  <section class="contact" id="contacto" data-theme="dark">
+    <div class="wrap">
+      <div class="contact__head">
+        <h2 class="title rv">Hagamos algo <em>juntos</em></h2>
+        <p class="contact__note rv"><span class="dot" aria-hidden="true"></span>Agenda abierta para nuevas marcas</p>
+      </div>
+      <div class="links">
+        <button class="link rv" type="button" data-copy="lucianagsosa41@gmail.com" aria-label="Copiar correo lucianagsosa41@gmail.com"><span class="link__k">Correo</span><span class="link__v">lucianagsosa41@gmail.com</span><span class="link__hint">Copiar</span><span class="link__ic" aria-hidden="true"><svg class="arr"><use href="#arr"/></svg></span></button>
+        <a class="link rv" href="https://wa.me/5492612740142" target="_blank" rel="noopener"><span class="link__k">WhatsApp</span><span class="link__v">+54 9 261 274 0142</span><span class="link__hint">Escribir</span><span class="link__ic" aria-hidden="true"><svg class="arr"><use href="#arr"/></svg></span></a>
+        <a class="link rv" href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener"><span class="link__k">Instagram</span><span class="link__v">@lucisossa</span><span class="link__hint">Seguir</span><span class="link__ic" aria-hidden="true"><svg class="arr"><use href="#arr"/></svg></span></a>
+        <a class="link rv" href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener"><span class="link__k">TikTok</span><span class="link__v">@luciisosaaa</span><span class="link__hint">Seguir</span><span class="link__ic" aria-hidden="true"><svg class="arr"><use href="#arr"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER: terracota, fijo detrás; el contenido se desliza hacia arriba y lo descubre (desktop) -->
+<footer class="foot">
+  <div class="foot__cols">
+    <div class="foot__col"><span class="foot__tag">1 · Menú</span><a href="#trabajo" class="go">Trabajo</a><a href="#nichos" class="go">Nichos</a><a href="#sobre-mi" class="go">Sobre mí</a></div>
+    <div class="foot__col"><span class="foot__tag">2 · Redes</span><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube</a></div>
+    <div class="foot__col is-right"><span class="foot__tag">3 · Contacto</span><a href="mailto:lucianagsosa41@gmail.com">lucianagsosa41@gmail.com</a><a href="https://wa.me/5492612740142" target="_blank" rel="noopener">+54 9 261 274 0142</a></div>
+  </div>
+  <p class="foot__name" aria-hidden="true">Luciana</p>
+  <div class="foot__bottom"><span>© 2026 Luciana Sosa</span><span>Portafolio hecho con Miiles</span></div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/rotating-words.js?v=2"></script>
+<script>
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = matchMedia('(max-width: 767px)').matches;
+const ok = !!(window.gsap && window.ScrollTrigger);
+if (!ok) document.documentElement.classList.add('no-js'); else gsap.registerPlugin(ScrollTrigger);
+
+const lenis = !reduce && window.Lenis ? new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) }) : null;
+if (lenis && ok) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+
+/* Menú móvil */
+const panel = $('#panel'), menuBtn = $('.menu-btn');
+const setMenu = open => { panel.classList.toggle('is-open', open); panel.setAttribute('aria-hidden', !open); menuBtn.setAttribute('aria-expanded', open); open ? lenis?.stop() : lenis?.start(); };
+menuBtn.addEventListener('click', () => setMenu(true));
+$('.panel__close').addEventListener('click', () => setMenu(false));
+$('.panel__overlay').addEventListener('click', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+$$('a.go').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const t = a.getAttribute('href'), was = panel.classList.contains('is-open'); setMenu(false);
+  const go = () => lenis ? lenis.scrollTo(t === '#inicio' ? 0 : $(t), { duration: 1.4 }) : (t === '#inicio' ? scrollTo({ top: 0, behavior: 'smooth' }) : $(t).scrollIntoView({ behavior: 'smooth' }));
+  was ? setTimeout(go, 450) : go();
+}));
+
+/* Logo del nav: aparece cuando el nombre gigante sale */
+const nav = $('.nav');
+addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > innerHeight * .55), { passive: true });
+
+/* Videos: solo se reproducen cuando se ven */
+const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if (en.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 });
+$$('video').forEach(v => { v.muted = true; if (!v.classList.contains('deck__img')) vio.observe(v); });
+
+if (ok && !reduce) {
+  /* Hero: el nombre entra desde abajo y la foto se aleja al bajar */
+  // Portada: el cuadro de la foto se calcula debajo del subtítulo; con el scroll el recorte se abre hasta la pantalla completa
+  const media = $('.hero__media'), stage = $('.hero__stage');
+  const box = () => {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const size = Math.min(W * (isMobile ? .5 : .2), H * .3);
+    const top = Math.min($('.hero__sub').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + H * .04, H - size - H * .1);
+    return { W, H, size, top };
+  };
+  // El marco de la foto crece de cuadro chico a pantalla completa (la foto se recorta con cover, así la cara siempre queda a la vista)
+  const fromBox = () => { const b = box(); return { left: (b.W - b.size) / 2, top: b.top, width: b.size, height: b.size }; };
+  const placeFoot = () => { const b = box(); const f = $('.hero__foot'); f.style.top = (b.top + b.size + 12) + 'px'; f.style.width = b.size + 'px'; };
+  gsap.set(media, fromBox()); placeFoot();
+  addEventListener('resize', placeFoot);
+  gsap.from('.hero__word span', { yPercent: 100, duration: 1.4, ease: 'expo.out', delay: .1 });
+  gsap.from(['.hero__kicker', '.hero__sub', '.hero__foot'], { opacity: 0, y: 10, duration: 1, ease: 'power3.out', stagger: .08, delay: .4 });
+  gsap.from(media, { opacity: 0, duration: 1, delay: .5 });
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }, defaults: { ease: 'none' } })
+    .fromTo(media, { left: () => fromBox().left, top: () => fromBox().top, width: () => fromBox().width, height: () => fromBox().height },
+      { left: 0, top: 0, width: () => stage.clientWidth, height: () => stage.clientHeight, duration: 1, ease: 'power2.inOut' }, 0)
+    .fromTo('.hero__media img', { scale: 1.15 }, { scale: 1, duration: 1 }, 0)
+    .to(['.hero__kicker', '.hero__sub', '.hero__foot'], { opacity: 0, duration: .3 }, 0)
+    .to('.hero__word', { yPercent: -10, duration: 1 }, 0)
+    .to('.hero__info', { opacity: 1, duration: .25 }, .85);
+
+  /* Frase: cada palabra pasa de tenue a crema con el scroll */
+  $$('.reveal').forEach(st => {
+    st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+    const words = $$('.w', st);
+    gsap.set(words, { opacity: .14 });
+    gsap.to(words, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: st, start: 'top 78%', end: 'bottom 50%', scrub: true } });
+  });
+
+  /* Aparición por lotes */
+  ScrollTrigger.batch('.rv', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .07, overwrite: true }) });
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 768px)', () => {
+    // Footer revelado: el nombre sube un poco mientras se descubre
+    gsap.fromTo('.foot__name', { yPercent: 35 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'bottom bottom', end: () => '+=' + $('.foot').offsetHeight, scrub: true } });
+  });
+} else {
+  $$('.rv').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+}
+
+/* Mi trabajo (baraja): las fotos suben una sobre otra, el nombre corre y la tarjeta se voltea hacia la izquierda */
+const deck = $('.deck');
+if (deck) {
+  if (!ok || reduce) document.documentElement.classList.add('no-deck');
+  else {
+    const cards = $$('.deck__img', deck).sort((x, y) => x.dataset.i - y.dataset.i);   // 0 = la de arriba
+    const names = $$('.deck__name', deck), labels = $$('.deck__label', deck), go = $('.deck__go', deck);
+    const N = cards.length;
+    // Video al frente: solo ese se reproduce; el botón activa o quita el sonido
+    let sound = false, front = -1;
+    const icon = () => { $('.snd-on', go).style.display = sound ? '' : 'none'; $('.snd-off', go).style.display = sound ? 'none' : ''; };
+    const setFront = i => {
+      if (i === front) return;
+      cards.forEach((c, k) => { if (c.tagName === 'VIDEO' && k !== i) { c.pause(); c.muted = true; } });
+      front = i;
+      if (i < 0) { gsap.to(go, { autoAlpha: 0, duration: .2 }); return; }
+      const c = cards[i];
+      const isVid = c.tagName === 'VIDEO';
+      gsap.to(go, { autoAlpha: isVid ? 1 : 0, duration: .2 });
+      if (isVid) { c.preload = 'auto'; c.muted = !sound; c.play().catch(() => {}); if (cards[i + 1]?.tagName === 'VIDEO') cards[i + 1].preload = 'auto'; }
+    };
+    go.addEventListener('click', () => { sound = !sound; const c = cards[front]; if (c?.tagName === 'VIDEO') { c.muted = !sound; c.play().catch(() => {}); } go.setAttribute('aria-pressed', sound); go.setAttribute('aria-label', sound ? 'Silenciar' : 'Activar sonido'); icon(); });
+    gsap.set(cards, { yPercent: 150 });
+    gsap.set(names, { autoAlpha: 0, xPercent: 50 });
+    gsap.set([go, ...labels], { autoAlpha: 0 });
+    // Salida tipo página: gira sobre su orilla con perspectiva mientras se desliza fuera (sin desvanecerse)
+    const flip = (card, dir, at) => {
+      tl.set(card, { transformOrigin: '50% 50%', transformPerspective: 1600 }, at);
+      tl.to(card, { rotationY: dir * -22, rotation: dir * 4, duration: .5, ease: 'power1.in' }, at);
+      tl.to(card, { xPercent: dir * (isMobile ? 230 : 330), duration: 1.5, ease: 'power1.in' }, at);
+    };
+    const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    // 1. Las tarjetas suben una sobre otra en franjas (la primera llega al final, arriba)
+    const rise = [...cards].reverse();
+    // cada una sube completa y cae en el mismo lugar, encima de la anterior (como baraja)
+    rise.forEach((c, k) => tl.to(c, { yPercent: 0, duration: .55, ease: 'power2.out' }, k * .4));
+    let t = (N - 1) * .4 + .7;
+    const starts = [];
+    // 2. Cada tarjeta se queda un rato (su nombre corre detrás a velocidad constante) y luego se voltea, alternando lados
+    for (let i = 0; i < N; i++) {
+      const hold = 1.8;
+      starts.push(t);
+      tl.set(labels[i], { autoAlpha: 1 }, t);
+      tl.set(names[i], { autoAlpha: 1, opacity: 1 }, t);
+      tl.fromTo(names[i], { xPercent: i ? 35 : 20 }, { xPercent: -25, duration: hold + 1.2, immediateRender: false }, t);
+      if (i === N - 1) { t += hold + .6; break; }
+      const te = t + hold;
+      const dir = i % 2 ? 1 : -1;
+      flip(cards[i], dir, te);
+      tl.to(names[i], { opacity: .25, duration: .5 }, te);
+      tl.to(names[i], { xPercent: -110, duration: 1.2 }, te + .3);
+      tl.set(labels[i], { autoAlpha: 0 }, te + .3);
+      t = te + 1.2;
+    }
+    const total = tl.duration();
+    ScrollTrigger.create({ trigger: deck, start: 'top top', end: 'bottom bottom', animation: tl, scrub: 1.4,
+      onUpdate: st => { const tm = st.progress * total; let f = -1; starts.forEach((s0, k) => { if (tm >= s0 - .2) f = k; }); setFront(f); },
+      onLeave: () => cards[front]?.pause?.(), onLeaveBack: () => cards[front]?.pause?.(),
+      onEnter: () => { const c = cards[front]; if (c?.tagName === 'VIDEO') c.play().catch(() => {}); }, onEnterBack: () => { const c = cards[front]; if (c?.tagName === 'VIDEO') c.play().catch(() => {}); } });
+  }
+}
+
+/* Footer revelado: el contenido deja un hueco del alto del footer (solo desktop y tablet) */
+const fitFoot = () => { $('main').style.marginBottom = isMobile ? '' : $('.foot').offsetHeight + 'px'; };
+fitFoot(); addEventListener('resize', fitFoot); addEventListener('load', fitFoot);
+
+/* Cambio de fondo verde ↔ crema según la sección */
+if (ok) $$('[data-theme]').forEach(sec => ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%',
+  onToggle: st => { if (st.isActive) document.documentElement.classList.toggle('is-light', sec.dataset.theme === 'light'); } }));
+addEventListener('scroll', () => { if (scrollY < innerHeight * .5) document.documentElement.classList.add('is-light'); }, { passive: true });
+
+/* Copiar correo */
+$$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+  const label = $('.link__k', btn) || $('span', btn), txt = label.textContent;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = '¡Copiado!'; }
+  catch { location.href = 'mailto:' + btn.dataset.copy; return; }
+  setTimeout(() => { label.textContent = txt; }, 1800);
+}));
+addEventListener('load', () => ok && ScrollTrigger.refresh());
+</script>
+
+</body>
+</html>
