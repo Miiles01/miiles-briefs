@@ -218,8 +218,8 @@ main{position:relative;z-index:1;background:inherit}
 .deck__go{position:absolute;right:14px;bottom:14px;z-index:9;border:0;cursor:pointer;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#5E0C0C;transform:translateZ(1px);transition:transform .3s}
 .deck__go .arr{width:16px;height:16px}
 .deck__go:hover{transform:translateZ(1px) scale(1.08)}
-.deck__names{position:absolute;left:0;right:0;bottom:-.06em;height:1em;font-family:var(--serif);font-weight:700;font-size:clamp(100px,13vw,220px);line-height:.9;letter-spacing:-.05em;pointer-events:none;z-index:1}
-.deck__name{position:absolute;left:0;bottom:0;margin:0;white-space:nowrap;will-change:transform,opacity}
+.deck__names{position:absolute;left:0;right:0;bottom:-.06em;height:1em;font-family:var(--serif);font-weight:700;font-size:clamp(64px,12vw,210px);line-height:.9;letter-spacing:-.05em;pointer-events:none;z-index:1}
+.deck__name{position:absolute;left:3.4vw;right:3.4vw;bottom:0;margin:0;white-space:nowrap;text-align:center;will-change:transform,opacity}
 .deck__name span{display:inline-block}
 .deck__name{opacity:0}
 .no-deck .deck__name:first-child{opacity:1}
@@ -230,7 +230,7 @@ main{position:relative;z-index:1;background:inherit}
   .deck__kicker{top:78px}
   .deck__card{top:max(104px,14vh);width:min(58vw,33vh);max-width:none}
   .deck__labels{top:auto;bottom:calc(16vh + 22vw + 14px)}
-  .deck__names{font-size:22vw;bottom:16vh}
+  .deck__names{font-size:17vw;bottom:16vh}
   .deck__go{width:44px;height:44px}
 }
 /* Precios */
@@ -405,9 +405,9 @@ main{position:relative;z-index:1;background:inherit}
           <button class="deck__go" type="button" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/><path class="snd-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" style="display:none"/></svg></button>
         </div>
         <div class="deck__names" aria-hidden="true">
-          <p class="deck__name"><span>Vembit&nbsp; Vembit&nbsp; Vembit&nbsp; Vembit&nbsp;</span></p>
-          <p class="deck__name"><span>C21 Inmoandes&nbsp; C21 Inmoandes&nbsp; C21 Inmoandes&nbsp;</span></p>
-          <p class="deck__name"><span>Lifestyle&nbsp; Lifestyle&nbsp; Lifestyle&nbsp; Lifestyle&nbsp;</span></p>
+          <p class="deck__name"><span>Vembit</span></p>
+          <p class="deck__name"><span>C21 Inmoandes</span></p>
+          <p class="deck__name"><span>Lifestyle</span></p>
         </div>
       </div>
     </div>
@@ -589,7 +589,10 @@ if (deck) {
     };
     go.addEventListener('click', () => { sound = !sound; const c = cards[front]; if (c?.tagName === 'VIDEO') { c.muted = !sound; c.play().catch(() => {}); } go.setAttribute('aria-pressed', sound); go.setAttribute('aria-label', sound ? 'Silenciar' : 'Activar sonido'); icon(); });
     gsap.set(cards, { yPercent: 150 });
-    gsap.set(names, { autoAlpha: 0, xPercent: 50 });
+    gsap.set(names, { autoAlpha: 0 });
+    // Cada nombre cabe completo en el ancho: si es largo, se achica su letra
+    const fitNames = () => names.forEach(n => { n.style.fontSize = ''; const sp = n.firstElementChild, max = n.clientWidth; if (sp.offsetWidth > max) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * max / sp.offsetWidth * .98) + 'px'; });
+    fitNames(); document.fonts?.ready.then(fitNames); addEventListener('resize', fitNames);
     gsap.set([go, ...labels], { autoAlpha: 0 });
     // Salida tipo página: gira sobre su orilla con perspectiva mientras se desliza fuera (sin desvanecerse)
     const flip = (card, dir, at) => {
@@ -610,14 +613,12 @@ if (deck) {
       starts.push(t);
       // El nombre gigante y la etiqueta entran con fundido (no aparecen de golpe)
       tl.fromTo(labels[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: .5, immediateRender: false }, t);
-      tl.fromTo(names[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: .9, ease: 'power1.inOut', immediateRender: false }, t);
-      tl.fromTo(names[i], { xPercent: i ? 35 : 20 }, { xPercent: -25, duration: hold + 1.2, immediateRender: false }, t);
+      tl.fromTo(names[i], { autoAlpha: 0, yPercent: 18 }, { autoAlpha: 1, yPercent: 0, duration: .9, ease: 'power2.out', immediateRender: false }, t);
       if (i === N - 1) { t += hold + .6; break; }
       const te = t + hold;
       const dir = i % 2 ? 1 : -1;
       flip(cards[i], dir, te);
-      tl.to(names[i], { opacity: .25, duration: .5 }, te);
-      tl.to(names[i], { xPercent: -110, duration: 1.2 }, te + .3);
+      tl.to(names[i], { autoAlpha: 0, yPercent: -12, duration: .6, ease: 'power1.in' }, te);
       tl.set(labels[i], { autoAlpha: 0 }, te + .3);
       t = te + 1.2;
     }
