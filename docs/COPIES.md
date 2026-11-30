@@ -34,4 +34,4 @@ Textos aprobados por Manuel, listos para copiar y pegar. Cada copy lleva su nomb
 > 3. Buscamos un solo video UGC usando Miiles: por ejemplo, cómo armas tu portafolio, probando sus herramientas o lo que más te guste.
 > 4. En esta ocasión también tienes tu propio link y ganas el 25 % de cada suscripción que alguien compre con él.
 >
-> ¿Te late? Si quieres, te ayudo con la idea del video. 🙌
+> El formato es libre: vlog, POV, etc. ¡Quedamos atentos a cualquier duda! 🙌
