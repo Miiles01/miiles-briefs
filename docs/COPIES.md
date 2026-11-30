@@ -26,7 +26,7 @@ Textos aprobados por Manuel, listos para copiar y pegar. Cada copy lleva su nomb
 
 > ¡Qué gusto, [nombre]! Te cuento rápido de qué trata 😊
 >
-> Miiles es una herramienta con IA para creadores: armas tu portafolio en minutos y lo tienes activo como página web, y aprendes qué estrategias funcionan en cada red. Además, tenemos una forma nueva de editar videos con IA: eliges una escena o animación de nuestra librería, la copias en tu asistente (Claude, Gemini o ChatGPT) y la adapta a tu propio video en minutos.
+> Miiles es una herramienta con IA para creadores: armas tu portafolio en minutos y aprendes qué estrategias funcionan en cada red en nuestra sección de monitoreo de redes sociales. Además, tenemos una forma nueva de editar videos con IA. Seguramente has visto todo el impacto que ha tenido la IA en la creación de contenido, ¿verdad? Justamente, nuestra herramienta busca que los creadores tengan esa misma capacidad para crear sin límites.
 >
 > La colaboración es así:
 > 1. Te registras gratis aquí: https://miiles.app/es/afiliados
