@@ -194,13 +194,16 @@ main{position:relative;z-index:1;background:inherit}
 /* Contacto + footer */
 .foot{position:relative;background:#7EA8ED;color:#5E0C0C;overflow:hidden}
 @media (min-width:768px){ .foot{position:fixed;left:0;right:0;bottom:0;z-index:0} }
-.foot__cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;padding:14vh 3.4vw 0}
-.foot__col{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:18px}
-.foot__col.is-right{align-items:flex-end;text-align:right}
-.foot__col a{transition:opacity .3s}
-.foot__col a:hover{opacity:.65}
-.foot__tag{margin-bottom:12px;padding:3px 7px;border-radius:2px;background:rgba(94,12,12,.1);font-size:12px}
-.foot__name{margin-top:6vh;font-family:var(--serif);font-weight:700;font-size:20vw;line-height:.85;letter-spacing:-.05em;text-align:center;white-space:nowrap;will-change:transform}
+.foot__cta{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12vh 5vw 0}
+.foot__kicker{display:inline-flex;align-items:center;gap:10px;font-size:15px}
+.foot__title{margin-top:22px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.4vw,96px);line-height:1;letter-spacing:-.04em}
+.foot__btn{margin-top:42px;display:inline-flex;align-items:center;gap:18px;padding:12px 12px 12px 34px;border-radius:999px;background:#5E0C0C;color:#F7F9FA;font-size:clamp(17px,1.4vw,21px);transition:transform .5s var(--ease)}
+.foot__btn:hover{transform:scale(1.04)}
+.foot__btn-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#F7F9FA;color:#5E0C0C;transition:transform .5s var(--ease)}
+.foot__btn-ic .arr{width:18px;height:18px}
+.foot__btn:hover .foot__btn-ic{transform:rotate(45deg)}
+.foot__top{transition:opacity .3s}.foot__top:hover{opacity:.6}
+.foot__name{margin-top:7vh;font-family:var(--serif);font-weight:700;font-size:min(17vw,40vh);line-height:.85;letter-spacing:-.05em;text-align:center;white-space:nowrap;will-change:transform}
 .foot__bottom{display:flex;justify-content:space-between;gap:20px;padding:22px 3.4vw 30px;font-size:13px;color:rgba(94,12,12,.75)}
 
 
@@ -330,9 +333,11 @@ main{position:relative;z-index:1;background:inherit}
   .reviews{padding:12vh 0}
   .review{min-height:0;padding:26px 24px 28px}
   .reviews__belt{animation-duration:45s}
-  .foot__cols{grid-template-columns:1fr 1fr;padding:10vh 5vw 0}
-  .foot__col.is-right{grid-column:1/-1;align-items:flex-start;text-align:left}
-  .foot__name{font-size:21vw;margin-top:6vh}
+  .foot__cta{padding:12vh 5vw 0}
+  .foot__title{font-size:10.5vw}
+  .foot__btn{padding:10px 10px 10px 24px;gap:12px}
+  .foot__btn-ic{width:46px;height:46px}
+    .foot__name{font-size:21vw;margin-top:6vh}
   .foot__bottom{flex-direction:column;align-items:center;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
@@ -474,13 +479,13 @@ main{position:relative;z-index:1;background:inherit}
 
 <!-- FOOTER: terracota, fijo detrás; el contenido se desliza hacia arriba y lo descubre (desktop) -->
 <footer class="foot">
-  <div class="foot__cols">
-    <div class="foot__col"><span class="foot__tag">1 · Menú</span><a href="#trabajo" class="go">Trabajo</a><a href="#sobre-mi" class="go">Sobre mí</a><a href="#nichos" class="go">Nichos</a></div>
-    <div class="foot__col"><span class="foot__tag">2 · Redes</span><a href="https://www.instagram.com/lucisossa/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@luciisosaaa" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@lucianasosa2699" target="_blank" rel="noopener">YouTube</a></div>
-    <div class="foot__col is-right"><span class="foot__tag">3 · Contacto</span><a href="mailto:lucianagsosa41@gmail.com">lucianagsosa41@gmail.com</a><a href="https://wa.me/5492612740142" target="_blank" rel="noopener">+54 9 261 274 0142</a></div>
+  <div class="foot__cta">
+    <p class="foot__kicker"><span class="dot" aria-hidden="true"></span>Agenda abierta para nuevas marcas</p>
+    <h2 class="foot__title">¿Tu marca necesita<br>su próximo video?</h2>
+    <a class="foot__btn" href="https://wa.me/5492612740142?text=Hola%20Luciana%2C%20vi%20tu%20portafolio%20y%20quiero%20hacer%20un%20video%20con%20vos" target="_blank" rel="noopener"><span>Hablemos por WhatsApp</span><span class="foot__btn-ic" aria-hidden="true"><svg class="arr"><use href="#arr"/></svg></span></a>
   </div>
   <p class="foot__name" aria-hidden="true">Luciana</p>
-  <div class="foot__bottom"><span>© 2026 Luciana Sosa</span><span>Portafolio hecho con Miiles</span></div>
+  <div class="foot__bottom"><span>© 2026 Luciana Sosa</span><a href="#inicio" class="go foot__top">Volver arriba ↑</a><span>Portafolio hecho con Miiles</span></div>
 </footer>
 
 <script src="js/gsap.min.js"></script>
