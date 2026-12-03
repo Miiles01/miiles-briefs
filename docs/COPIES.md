@@ -17,6 +17,16 @@ Textos aprobados por Manuel, listos para copiar y pegar. Cada copy lleva su nomb
 >
 > Espero que te sirva mucho. Cualquier duda o comentario, escríbeme con confianza. 🙌
 
+English:
+
+> Hi, how are you? 👋 Thanks for your interest. I'm looking for creative designers for a community, and I'd love to share Miiles with you, the tool we're building together with designers.
+>
+> It's a library of high-quality templates and elements to level up your visual work and build your portfolio. Since it runs on AI, you can adapt it in minutes and have your portfolio live as a website, without paying for hosting. It also includes video editing resources and more tools to help you grow as a designer.
+>
+> You can try it right here: https://miiles.app/en/
+>
+> I hope it helps you a lot. If you have any questions or comments, feel free to message me. 🙌
+
 ---
 
 ## Respuesta a prospectos de la campaña UGC
@@ -35,3 +45,17 @@ Textos aprobados por Manuel, listos para copiar y pegar. Cada copy lleva su nomb
 > 4. En esta ocasión también tienes tu propio link y ganas el 25 % de cada suscripción que alguien compre con él.
 >
 > El formato es libre: vlog, POV, etc. ¡Quedamos atentos a cualquier duda! 🙌
+
+English:
+
+> So glad to hear from you, [name]! Here's a quick rundown 😊
+>
+> Miiles is an AI tool for creators: you build your portfolio in minutes and learn which strategies work on each platform in our social media monitoring section. We also have a new way to edit videos with AI. You've probably seen the huge impact AI has had on content creation, right? That's exactly why our tool aims to give creators that same power to create without limits.
+>
+> What matters:
+> 1. Sign up for free and log in from this link: https://miiles.app/en/afiliados. Heads up: this is the only place where you can activate your plan.
+> 2. Activate your Pro plan with the code 20CREATOR26.
+> 3. We're looking for just one UGC video using Miiles: for example, how you build your portfolio, trying out its tools, or whatever you like most.
+> 4. This time you also get your own link and earn 25% of every subscription someone buys with it.
+>
+> The format is up to you: vlog, POV, etc. Let us know if you have any questions! 🙌
