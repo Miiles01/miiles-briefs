@@ -7,8 +7,8 @@
      archivo en src/ y registra una <Composition>. Duración: columnaImagenesDuration.
    - Columna de imágenes: las fotos salen por pares desde el centro, chiquitas, y viajan
      hacia arriba y hacia abajo creciendo hasta su lugar (primero las de afuera, luego las
-     de adentro) y forman una columna de 6 fotos en 16:9, completas, sin recortar, cada
-     una montada sobre la de afuera (anchas en los extremos, angostas cerca del centro). Luego sale el logo en el renglón del medio y dos palabras que
+     de adentro) y forman una columna de 6 fotos en 16:9, completas, sin recortar, la grande
+     encima de la de en medio y esa encima de la chica (anchas en los extremos, angostas cerca del centro). Luego sale el logo en el renglón del medio y dos palabras que
      salen de detrás de él. Al final una foto a pantalla completa entra desde la derecha
      y empuja la columna hacia la izquierda.
    - Props: images (6 tiras: 3 de arriba de afuera hacia el centro y 3 de abajo del
@@ -41,7 +41,7 @@ const STRIPS = [
   { w: 700, h: Math.round(700 * 9 / 16) },
   { w: 470, h: Math.round(470 * 9 / 16) },
 ];
-const OVERLAP = 0.3; // cada foto se monta sobre la de afuera un 30 % de su alto
+const OVERLAP = 0.3; // cada foto se encima con la siguiente un 30 % de su alto
 const MID = 330; // alto del renglón del logo (con aire arriba y abajo; empuja las fotos hacia las orillas)
 
 export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
@@ -123,14 +123,14 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
         <AbsoluteFill style={{ transform: `scale(${breathe})` }}>
           {slots.map((s, i) => {
             // Salen por pares desde el centro (las de afuera primero): chiquitas, viajan a su
-            // lugar y crecen en el camino. Las de adentro quedan encima de las de afuera (se montan una sobre otra).
+            // lugar y crecen en el camino. La más grande queda encima de las demás, luego la de en medio y abajo la más chica.
             const delay = s.level * 7;                        // level 0 = la de afuera (la más grande): sale primero
             const p = interpolate(frame, [2 + delay, 22 + delay], [0, 1], { ...cl, easing: EASE });
             if (p <= 0) return null;
             const y = cy + (s.y - cy) * p;
             const w = 64 + (s.w - 64) * p, h = w * 9 / 16;    // siempre 16:9 mientras crece
             return (
-              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 + s.level }}>
+              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 - s.level }}>
                 {face(images[i % images.length], h)}
               </div>
             );
