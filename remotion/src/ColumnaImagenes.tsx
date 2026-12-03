@@ -5,11 +5,12 @@
    - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
      Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
      archivo en src/ y registra una <Composition>. Duración: columnaImagenesDuration.
-   - Columna de imágenes: en el centro aparecen miniaturas que crecen y se abren hacia
-     arriba y hacia abajo hasta formar una columna de 6 fotos (anchas en los extremos,
-     angostas cerca del centro). En el renglón del medio va el logo y dos palabras que
-     salen de detrás de él. Al final una cortina barre la columna de derecha a izquierda
-     y deja una foto a pantalla completa.
+   - Columna de imágenes: las fotos salen por pares desde el centro, chiquitas, y viajan
+     hacia arriba y hacia abajo creciendo hasta su lugar (primero las de afuera, luego las
+     de adentro) y forman una columna de 6 fotos (anchas en los extremos, angostas cerca
+     del centro). Luego sale el logo en el renglón del medio y dos palabras que
+     salen de detrás de él. Al final una foto a pantalla completa entra desde la derecha
+     y empuja la columna hacia la izquierda.
    - Props: images (6 rutas: 3 de arriba de afuera hacia el centro y 3 de abajo del
      centro hacia afuera), final (foto que queda a pantalla completa), left y right
      (las dos palabras), color, logo (SVG de una tinta) con logoColor y logoBg,
@@ -67,12 +68,13 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
   }
   slots.push(...above, ...below);
 
-  // Cortina final: barre de derecha a izquierda y descubre la foto completa
-  const wipe = interpolate(frame, [112, 138], [0, 100], { ...cl, easing: INOUT });
-  const finalZoom = interpolate(frame, [112, columnaImagenesDuration], [1.18, 1], { ...cl, easing: EASE });
-  const logoIn = interpolate(frame, [22, 34], [0, 1], { ...cl, easing: POP });
-  const words = interpolate(frame, [30, 52], [0, 1], { ...cl, easing: EASE });
-  const breathe = interpolate(frame, [40, 112], [1, 1.035], cl);  // la columna respira mientras se lee
+  // Salida: la foto final entra desde la derecha y empuja la columna hacia la izquierda
+  const push = interpolate(frame, [118, 138], [0, 1], { ...cl, easing: INOUT });
+  const finalZoom = interpolate(frame, [118, columnaImagenesDuration], [1.12, 1], { ...cl, easing: EASE });
+  // El logo sale al final, cuando ya están todas las fotos; las palabras salen de detrás de él
+  const logoIn = interpolate(frame, [40, 52], [0, 1], { ...cl, easing: POP });
+  const words = interpolate(frame, [50, 72], [0, 1], { ...cl, easing: EASE });
+  const breathe = interpolate(frame, [60, 118], [1, 1.03], cl);  // la columna respira mientras se lee
 
   const chip = (size: number) => (
     <div style={{ width: size, height: size, borderRadius: size * 0.22, background: logoBg, display: "grid", placeItems: "center" }}>
@@ -87,26 +89,19 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
 
   return (
     <AbsoluteFill style={{ background, overflow: "hidden", fontFamily: `${isFile ? "CI-Font" : font}, Helvetica, Arial, sans-serif` }}>
-      {/* Foto final, detrás de todo */}
-      <AbsoluteFill style={{ transform: `scale(${finalZoom})` }}>
-        <Img src={staticFile(final)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: interpolate(frame, [130, 140], [0, 1], cl) }}>
-        {chip(130)}
-      </AbsoluteFill>
-
-      {/* Columna, recortada por la cortina */}
-      <AbsoluteFill style={{ background, clipPath: `inset(0 ${wipe}% 0 0)` }}>
+      {/* Columna: al final la empuja hacia la izquierda la foto que entra */}
+      <AbsoluteFill style={{ background, transform: `translateX(${-push * 1080}px)` }}>
         <AbsoluteFill style={{ transform: `scale(${breathe})` }}>
           {slots.map((s, i) => {
-            // Las de afuera salen primero; las del centro, un poco después
-            const delay = (STRIPS.length - 1 - s.level) * 5;
-            const p = interpolate(frame, [4 + delay, 34 + delay], [0, 1], { ...cl, easing: EASE });
-            const grow = interpolate(frame, [4 + delay, 40 + delay], [0, 1], { ...cl, easing: EASE });
-            const y = cy + (s.y - cy) * (0.18 + 0.82 * p);   // empiezan juntas en el centro
-            const w = 70 + (s.w - 70) * grow, h = 46 + (s.h - 46) * grow;
+            // Salen por pares desde el centro (las de afuera primero): chiquitas, viajan a su
+            // lugar y crecen en el camino. Las de adentro quedan encima de las de afuera.
+            const delay = (STRIPS.length - 1 - s.level) * 7;
+            const p = interpolate(frame, [2 + delay, 22 + delay], [0, 1], { ...cl, easing: EASE });
+            if (p <= 0) return null;
+            const y = cy + (s.y - cy) * p;
+            const w = 60 + (s.w - 60) * p, h = 40 + (s.h - 40) * p;
             return (
-              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", opacity: p > 0 ? 1 : 0 }}>
+              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 - s.level }}>
                 <Img src={staticFile(images[i % images.length])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             );
@@ -123,6 +118,16 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
               <div style={{ position: "relative", transform: `scale(${logoIn})` }}>{chip(150)}</div>
             </div>
           </AbsoluteFill>
+        </AbsoluteFill>
+      </AbsoluteFill>
+
+      {/* Foto final: entra desde la derecha; el logo aparece encima, chiquito */}
+      <AbsoluteFill style={{ overflow: "hidden", transform: `translateX(${(1 - push) * 1080}px)` }}>
+        <AbsoluteFill style={{ transform: `scale(${finalZoom})` }}>
+          <Img src={staticFile(final)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </AbsoluteFill>
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <div style={{ transform: `scale(${interpolate(frame, [140, 152], [0, 1], { ...cl, easing: POP })})` }}>{chip(130)}</div>
         </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>

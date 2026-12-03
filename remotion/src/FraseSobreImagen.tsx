@@ -5,9 +5,9 @@
    - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
      Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
      archivo en src/ y registra una <Composition>. Duración: fraseSobreImagenDuration.
-   - Frase sobre imagen: una foto a pantalla completa con un zoom lento; arriba entra
-     una palabra y abajo otra (cada una sube desde una máscara), y el logo aparece
-     al centro. Las palabras quedan dentro de la zona segura de Reels y TikTok
+   - Frase sobre imagen: una foto a pantalla completa; el logo aparece al centro y la
+     foto se aleja dejando copias de sí misma escalonadas detrás (sus orillas se ven a la
+     derecha). Mientras, arriba sube una palabra y abajo otra, cada una desde una máscara. Las palabras quedan dentro de la zona segura de Reels y TikTok
      (nunca arriba de y≈300 ni abajo de y≈1450).
    - Props: image (foto de fondo), top y bottom (las dos palabras), color (blanco),
      logo (SVG de una tinta) con logoColor y logoBg, font (Manrope.woff2 en
@@ -42,10 +42,15 @@ export const FraseSobreImagen: React.FC<FraseSobreImagenProps> = ({
       .then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
   }, [font, handle, isFile]);
 
-  const zoom = interpolate(frame, [0, fraseSobreImagenDuration], [1.14, 1], { ...cl, easing: Easing.out(Easing.quad) });
-  const topIn = interpolate(frame, [6, 30], [0, 1], { ...cl, easing: EASE });
-  const botIn = interpolate(frame, [16, 40], [0, 1], { ...cl, easing: EASE });
-  const logoIn = interpolate(frame, [26, 38], [0, 1], { ...cl, easing: POP });
+  // 1) Foto completa y el logo aparece encima, de chiquito a su tamaño
+  const logoIn = interpolate(frame, [4, 16], [0, 1], { ...cl, easing: POP });
+  // 2) La foto se aleja y deja copias de sí misma escalonadas detrás (se ven sus orillas
+  //    a la derecha); mientras, las palabras suben desde su máscara
+  const shrink = (lag: number) => interpolate(frame, [20 + lag, 46 + lag], [0, 1], { ...cl, easing: EASE });
+  const COPIES = 4;
+  const topIn = interpolate(frame, [26, 48], [0, 1], { ...cl, easing: EASE });
+  const botIn = interpolate(frame, [32, 54], [0, 1], { ...cl, easing: EASE });
+  const drift = interpolate(frame, [46, fraseSobreImagenDuration], [0, 1], cl);
 
   // Palabra que sube desde una máscara (sin desvanecerse)
   const word = (t: string, p: number, style: React.CSSProperties) => (
@@ -56,9 +61,20 @@ export const FraseSobreImagen: React.FC<FraseSobreImagenProps> = ({
 
   return (
     <AbsoluteFill style={{ background: "#FFFFFF", overflow: "hidden", fontFamily: `${isFile ? "FI-Font" : font}, Helvetica, Arial, sans-serif` }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
-        <Img src={staticFile(image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      </AbsoluteFill>
+      {/* Copias de la foto: la de atrás se queda a pantalla completa y cada una de adelante
+          queda un poco más chica, alineadas por la izquierda (las orillas escalonan a la derecha) */}
+      {Array.from({ length: COPIES }, (_, k) => {
+        const target = 1 - k * 0.07;                      // 1, .93, .86, .79
+        const p = shrink(k * 2);
+        const sc = 1 + (target - 1) * p - 0.02 * drift * (k / (COPIES - 1));
+        return (
+          <AbsoluteFill key={k} style={{ transform: `scale(${sc})`, transformOrigin: "4% 46%", overflow: "hidden" }}>
+            <Img src={staticFile(image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            {/* Las de atrás un poco más oscuras para que se note la orilla de cada copia */}
+            <AbsoluteFill style={{ background: "#000", opacity: (COPIES - 1 - k) * 0.12 * p }} />
+          </AbsoluteFill>
+        );
+      })}
       {/* Degradado suave para que el texto se lea (no es sombra) */}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,.32) 100%)" }} />
       {word(top, topIn, { top: 300 })}

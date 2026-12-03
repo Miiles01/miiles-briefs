@@ -5,9 +5,10 @@
    - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
      Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
      archivo en src/ y registra una <Composition>. Duración: textoRepetidoDuration.
-   - Texto repetido: el logo aparece grande al centro y se encoge; detrás, una frase de
-     dos líneas entra enorme (casi no se lee) y se aleja hasta formar un mosaico con la
-     misma frase repetida de arriba abajo. El logo queda siempre al centro, encima.
+   - Texto repetido: el logo aparece grande al centro y se encoge; detrás entran los
+     renglones de una frase de dos líneas, cada uno de lado (uno desde la izquierda, el
+     siguiente desde la derecha), mientras todo el bloque se aleja (zoom out) hasta
+     formar un mosaico con la frase repetida. El logo queda siempre al centro, encima.
    - Props: line1 y line2 (las dos líneas de la frase), color (color del texto),
      logo (SVG de una tinta, se pinta con logoColor sobre un cuadro logoBg),
      background (blanco), font (Manrope.woff2 en public/fonts/).
@@ -27,6 +28,7 @@ export const textoRepetidoDuration = 135;
 const EASE = Easing.bezier(0.16, 1, 0.3, 1);      // sale rápido y frena suave
 const POP = Easing.bezier(0.34, 1.56, 0.64, 1);    // con un rebote leve
 const ROWS = 12;                                   // renglones del mosaico (6 veces la frase)
+const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 export const TextoRepetido: React.FC<TextoRepetidoProps> = ({
   line1 = "Hecho", line2 = "por ti.", color = "#4059F1", background = "#FFFFFF",
@@ -42,23 +44,24 @@ export const TextoRepetido: React.FC<TextoRepetidoProps> = ({
   }, [font, handle, isFile]);
 
   // 1) El logo entra grande y se encoge a su tamaño final
-  const logoIn = interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: POP });
-  const logoShrink = interpolate(frame, [14, 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
+  const logoIn = interpolate(frame, [0, 10], [0, 1], { ...cl, easing: POP });
+  const logoShrink = interpolate(frame, [12, 40], [0, 1], { ...cl, easing: EASE });
   const logoSize = 420 - 270 * logoShrink;            // 420 → 150 px
-  // 2) La frase aparece detrás, enorme, y se aleja hasta el mosaico
-  const textIn = interpolate(frame, [12, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const zoom = interpolate(frame, [12, 78], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
-  const scale = 3.2 - 2.2 * zoom;                     // 3.2 → 1
-  const drift = interpolate(frame, [78, textoRepetidoDuration], [0, -60], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); // sigue vivo al final
+  // 2) Todo el bloque de texto se aleja (zoom out) mientras entran los renglones
+  const zoom = interpolate(frame, [16, 52], [0, 1], { ...cl, easing: EASE });
+  const settle = interpolate(frame, [52, textoRepetidoDuration], [0, 1], cl);
+  const scale = 1.75 - 0.75 * zoom - 0.06 * settle;  // 1.75 → 1 y sigue alejándose apenas
   const fs = 330, lh = 0.86;
-
   return (
     <AbsoluteFill style={{ background, overflow: "hidden", fontFamily: `${isFile ? "TR-Font" : font}, Helvetica, Arial, sans-serif` }}>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: textIn }}>
-        <div style={{ transform: `translateY(${drift}px) scale(${scale})`, transformOrigin: "50% 50%", textAlign: "center", color, fontWeight: 800, fontSize: fs, lineHeight: lh, letterSpacing: "-0.045em", whiteSpace: "nowrap" }}>
-          {Array.from({ length: ROWS + 2 }, (_, i) => (
-            <div key={i}>{i % 2 === 0 ? line1 : line2}</div>
-          ))}
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <div style={{ transform: `scale(${scale})`, transformOrigin: "50% 50%", textAlign: "center", color, fontWeight: 800, fontSize: fs, lineHeight: lh, letterSpacing: "-0.045em", whiteSpace: "nowrap" }}>
+          {Array.from({ length: ROWS + 2 }, (_, i) => {
+            // Cada renglón entra de lado: uno desde la izquierda, el siguiente desde la derecha
+            const dir = i % 2 === 0 ? -1 : 1;
+            const p = interpolate(frame, [14 + i * 1.3, 34 + i * 1.3], [0, 1], { ...cl, easing: EASE });
+            return <div key={i} style={{ transform: `translateX(${dir * (1 - p) * 1500}px)` }}>{i % 2 === 0 ? line1 : line2}</div>;
+          })}
         </div>
       </AbsoluteFill>
       {/* Logo al centro, siempre encima */}
