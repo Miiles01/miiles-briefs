@@ -2,6 +2,8 @@
 
 > **Si vas a trabajar en componentes, animaciones o escenas, lee primero `docs/TRASPASO-COMPONENTES.md`** (rutas, flujo, aprendizajes y el método de trabajo completo).
 
+> **Si vas a crear portafolios UGC (plantillas o de creadoras reales), lee primero la carpeta `docs/guia-portafolios/`** (flujo, reglas, catálogo de ejemplos, checklist y cómo publicar).
+
 Este documento resume el trabajo hecho con Claude para que un chat nuevo pueda continuarlo.
 El usuario habla español (México). Responde en español, directo y breve.
 
