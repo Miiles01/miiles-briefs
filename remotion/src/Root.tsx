@@ -16,6 +16,9 @@ import { BarReveal, BarRevealProps, barRevealDuration } from "./BarReveal";
 import { IconPills, examplePills } from "./IconPills";
 import { DotsPhrase } from "./DotsPhrase";
 import { StackCards, StackCardsProps, exampleTasks, stackCardsDuration } from "./StackCards";
+import { TextoRepetido, textoRepetidoDuration } from "./TextoRepetido";
+import { ColumnaImagenes, columnaImagenesDuration } from "./ColumnaImagenes";
+import { FraseSobreImagen, fraseSobreImagenDuration } from "./FraseSobreImagen";
 import { FlipGrow, flipGrowDuration } from "./FlipGrow";
 import { CasesColumn } from "./CasesColumn";
 import { DepthGallery } from "./DepthGallery";
@@ -81,6 +84,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BarReveal" component={BarReveal} durationInFrames={barRevealDuration({ fromText: "Antes de\nvender", toText: "cuenta\nuna buena\nhistoria" } as BarRevealProps)} {...V} defaultProps={{ fromText: "Antes de\nvender", toText: "cuenta\nuna buena\nhistoria" } as BarRevealProps} />
     <Composition id="IconPills" component={IconPills} durationInFrames={22 * 10 + 44} {...V} defaultProps={{ rows: examplePills }} />
     <Composition id="DotsPhrase" component={DotsPhrase} durationInFrames={10 * 30} {...V} defaultProps={{ text: "Contenido\nque conecta\ncon tu gente" }} />
+    <Composition id="TextoRepetido" component={TextoRepetido} durationInFrames={textoRepetidoDuration} {...V} defaultProps={{}} />
+    <Composition id="ColumnaImagenes" component={ColumnaImagenes} durationInFrames={columnaImagenesDuration} {...V} defaultProps={{}} />
+    <Composition id="FraseSobreImagen" component={FraseSobreImagen} durationInFrames={fraseSobreImagenDuration} {...V} defaultProps={{}} />
     <Composition id="StackCards" component={StackCards} durationInFrames={stackCardsDuration({ cards: exampleTasks } as StackCardsProps)} {...V} defaultProps={{ cards: exampleTasks }} />
     <Composition id="IconPillsColumn" component={IconPills} durationInFrames={26 * 4 + 52} {...V} defaultProps={{ rows: [[{ icon: "Video", label: "Reels" }], [{ icon: "TrendingUp", label: "Tendencias" }], [{ icon: "Heart", label: "Likes" }], [{ icon: "ShoppingBag", label: "Ventas" }]], fontSize: 92, every: 26 }} />
     <Composition id="FlipGrow" component={FlipGrow} durationInFrames={flipGrowDuration({ images: [] })} {...V} defaultProps={{ images: ["carrusel/rosa.jpg", "carrusel/gorra.jpg", "carrusel/azul.jpg", "carrusel/foto.jpg", "carrusel/rosa.jpg", "carrusel/gorra.jpg", "carrusel/azul.jpg", "carrusel/foto.jpg"] }} />
