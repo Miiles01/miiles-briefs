@@ -38,6 +38,8 @@ English:
 >
 > Miiles es una herramienta con IA para creadores: armas tu portafolio en minutos y aprendes qué estrategias funcionan en cada red en nuestra sección de monitoreo de redes sociales. Además, tenemos una forma nueva de editar videos con IA. Seguramente has visto todo el impacto que ha tenido la IA en la creación de contenido, ¿verdad? Justamente, nuestra herramienta busca que los creadores tengan esa misma capacidad para crear sin límites.
 >
+> Aquí puedes ver cómo funciona: https://www.instagram.com/p/DgLGhcCvFrx/
+>
 > Lo importante:
 > 1. Regístrate gratis y accede desde este link: https://miiles.app/es/afiliados. Ojo: aquí es únicamente donde activas tu plan.
 > 2. Activa tu plan Pro con el código 20CREATOR26.
@@ -51,6 +53,8 @@ English:
 > So glad to hear from you, [name]! Here's a quick rundown 😊
 >
 > Miiles is an AI tool for creators: you build your portfolio in minutes and learn which strategies work on each platform in our social media monitoring section. We also have a new way to edit videos with AI. You've probably seen the huge impact AI has had on content creation, right? That's exactly why our tool aims to give creators that same power to create without limits.
+>
+> Here you can see how it works: https://www.instagram.com/p/DgLGhcCvFrx/
 >
 > What matters:
 > 1. Sign up for free and log in from this link: https://miiles.app/en/afiliados. Heads up: this is the only place where you can activate your plan.
