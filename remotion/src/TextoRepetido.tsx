@@ -23,7 +23,7 @@ export type TextoRepetidoProps = {
   logo?: string; logoColor?: string; logoBg?: string; font?: string;
 };
 
-export const textoRepetidoDuration = 135;
+export const textoRepetidoDuration = 190;
 
 const EASE = Easing.bezier(0.16, 1, 0.3, 1);      // sale rápido y frena suave
 const POP = Easing.bezier(0.34, 1.56, 0.64, 1);    // con un rebote leve
@@ -45,13 +45,13 @@ export const TextoRepetido: React.FC<TextoRepetidoProps> = ({
 
   // 1) El logo entra grande y se encoge a su tamaño final
   const logoIn = interpolate(frame, [0, 10], [0, 1], { ...cl, easing: POP });
-  const logoShrink = interpolate(frame, [12, 40], [0, 1], { ...cl, easing: EASE });
+  const logoShrink = interpolate(frame, [14, 56], [0, 1], { ...cl, easing: EASE });
   const logoSize = 420 - 270 * logoShrink;            // 420 → 150 px
   // 2) Todo el bloque de texto se aleja (zoom out) mientras entran los renglones
-  const zoom = interpolate(frame, [16, 52], [0, 1], { ...cl, easing: EASE });
-  const settle = interpolate(frame, [52, textoRepetidoDuration], [0, 1], cl);
+  const zoom = interpolate(frame, [20, 92], [0, 1], { ...cl, easing: EASE });
+  const settle = interpolate(frame, [92, textoRepetidoDuration], [0, 1], cl);
   const scale = 1.75 - 0.75 * zoom - 0.06 * settle;  // 1.75 → 1 y sigue alejándose apenas
-  const fs = 330, lh = 0.86;
+  const fs = 330, lh = 1.02;   // un poco de aire entre renglones
   return (
     <AbsoluteFill style={{ background, overflow: "hidden", fontFamily: `${isFile ? "TR-Font" : font}, Helvetica, Arial, sans-serif` }}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
@@ -59,7 +59,8 @@ export const TextoRepetido: React.FC<TextoRepetidoProps> = ({
           {Array.from({ length: ROWS + 2 }, (_, i) => {
             // Cada renglón entra de lado: uno desde la izquierda, el siguiente desde la derecha
             const dir = i % 2 === 0 ? -1 : 1;
-            const p = interpolate(frame, [14 + i * 1.3, 34 + i * 1.3], [0, 1], { ...cl, easing: EASE });
+            const d = Math.abs(i - (ROWS + 1) / 2) * 3;     // primero los del centro (junto al logo), luego hacia afuera
+            const p = interpolate(frame, [18 + d, 52 + d], [0, 1], { ...cl, easing: EASE });
             return <div key={i} style={{ transform: `translateX(${dir * (1 - p) * 1500}px)` }}>{i % 2 === 0 ? line1 : line2}</div>;
           })}
         </div>

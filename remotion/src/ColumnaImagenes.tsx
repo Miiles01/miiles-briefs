@@ -7,12 +7,12 @@
      archivo en src/ y registra una <Composition>. Duración: columnaImagenesDuration.
    - Columna de imágenes: las fotos salen por pares desde el centro, chiquitas, y viajan
      hacia arriba y hacia abajo creciendo hasta su lugar (primero las de afuera, luego las
-     de adentro) y forman una columna de 6 fotos (anchas en los extremos, angostas cerca
-     del centro). Luego sale el logo en el renglón del medio y dos palabras que
+     de adentro) y forman una columna de 6 fotos en 16:9, completas, sin recortar, cada
+     una montada sobre la de afuera (anchas en los extremos, angostas cerca del centro). Luego sale el logo en el renglón del medio y dos palabras que
      salen de detrás de él. Al final una foto a pantalla completa entra desde la derecha
      y empuja la columna hacia la izquierda.
-   - Props: images (6 rutas: 3 de arriba de afuera hacia el centro y 3 de abajo del
-     centro hacia afuera), final (foto que queda a pantalla completa), left y right
+   - Props: images (6 tiras: 3 de arriba de afuera hacia el centro y 3 de abajo del
+     centro hacia afuera; cada una { src } con una foto o { color, icon, iconColor }), final (foto que queda a pantalla completa), left y right
      (las dos palabras), color, logo (SVG de una tinta) con logoColor y logoBg,
      background (blanco), font (Manrope.woff2 en public/fonts/).
    - Para renderizar: npx remotion render src/index.ts <Id> out/video.mp4
@@ -21,8 +21,10 @@
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 
+// Cada tira es una foto (src) o un color sólido con un ícono SVG de una tinta
+export type ColumnaItem = { src?: string; color?: string; icon?: string; iconColor?: string };
 export type ColumnaImagenesProps = {
-  images?: string[]; final?: string; left?: string; right?: string; color?: string;
+  images?: ColumnaItem[]; final?: string; left?: string; right?: string; color?: string;
   background?: string; logo?: string; logoColor?: string; logoBg?: string; font?: string;
 };
 
@@ -33,17 +35,25 @@ const INOUT = Easing.bezier(0.76, 0, 0.24, 1);
 const POP = Easing.bezier(0.34, 1.56, 0.64, 1);
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// Tamaños finales de las tiras: de afuera hacia el centro (arriba), espejo abajo
+// Tamaños finales de las fotos, todas en 16:9 (no se recortan): de afuera hacia el centro
 const STRIPS = [
-  { w: 1000, h: 330 },
-  { w: 680, h: 250 },
-  { w: 430, h: 205 },
+  { w: 820, h: Math.round(820 * 9 / 16) },
+  { w: 600, h: Math.round(600 * 9 / 16) },
+  { w: 420, h: Math.round(420 * 9 / 16) },
 ];
+const OVERLAP = 0.3; // cada foto se monta sobre la de afuera un 30 % de su alto
 const MID = 170; // alto del renglón del logo
 
 export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
-  images = ["fotos/sentada.jpg", "fotos/foto-2.jpg", "fotos/intro-3.jpg", "fotos/foto-1.jpg", "fotos/podcast.jpg", "fotos/foto-4.jpg"],
-  final = "fotos/foto-4.jpg", left = "Crea", right = "libre", color = "#4059F1", background = "#FFFFFF",
+  images = [
+    { src: "carrusel/foto.jpg" },
+    { color: "#4059F1", icon: "carrusel/estrella.svg", iconColor: "#FCB5B9" },
+    { src: "carrusel/rosa.jpg" },
+    { src: "carrusel/azul.jpg" },
+    { color: "#FCB5B9", icon: "carrusel/flor.svg", iconColor: "#4059F1" },
+    { src: "carrusel/gorra.jpg" },
+  ],
+  final = "carrusel/foto.jpg", left = "Crea", right = "libre", color = "#4059F1", background = "#FFFFFF",
   logo = "carrusel/miiles.svg", logoColor = "#FFFFFF", logoBg = "#4059F1", font = "fonts/Manrope.woff2",
 }) => {
   const frame = useCurrentFrame();
@@ -64,7 +74,9 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
     const s = STRIPS[k];
     above.unshift({ y: up - s.h / 2, w: s.w, h: s.h, level: k });
     below.push({ y: down + s.h / 2, w: s.w, h: s.h, level: k });
-    up -= s.h - 8; down += s.h - 8;                    // se enciman un poquito
+    const next = STRIPS[k - 1];
+    const lap = next ? OVERLAP * Math.min(s.h, next.h) : 0;  // la de afuera queda debajo de esta
+    up -= s.h - lap; down += s.h - lap;
   }
   slots.push(...above, ...below);
 
@@ -75,6 +87,23 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
   const logoIn = interpolate(frame, [40, 52], [0, 1], { ...cl, easing: POP });
   const words = interpolate(frame, [50, 72], [0, 1], { ...cl, easing: EASE });
   const breathe = interpolate(frame, [60, 118], [1, 1.03], cl);  // la columna respira mientras se lee
+
+  // Contenido de una tira: foto, o color con ícono centrado
+  const face = (it: ColumnaItem, h: number) => (
+    <>
+      {it.src && <Img src={staticFile(it.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+      {!it.src && <div style={{ position: "absolute", inset: 0, background: it.color ?? "#4059F1" }} />}
+      {it.icon && (
+        <div style={{
+          position: "absolute", left: "50%", top: "50%", width: h * 0.55, height: h * 0.55, transform: "translate(-50%, -50%)",
+          background: it.iconColor ?? "#FFFFFF",
+          WebkitMaskImage: `url(${staticFile(it.icon)})`, maskImage: `url(${staticFile(it.icon)})`,
+          WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center", maskPosition: "center",
+        }} />
+      )}
+    </>
+  );
 
   const chip = (size: number) => (
     <div style={{ width: size, height: size, borderRadius: size * 0.22, background: logoBg, display: "grid", placeItems: "center" }}>
@@ -94,15 +123,15 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
         <AbsoluteFill style={{ transform: `scale(${breathe})` }}>
           {slots.map((s, i) => {
             // Salen por pares desde el centro (las de afuera primero): chiquitas, viajan a su
-            // lugar y crecen en el camino. Las de adentro quedan encima de las de afuera.
+            // lugar y crecen en el camino. Las de adentro quedan encima de las de afuera (se montan una sobre otra).
             const delay = (STRIPS.length - 1 - s.level) * 7;
             const p = interpolate(frame, [2 + delay, 22 + delay], [0, 1], { ...cl, easing: EASE });
             if (p <= 0) return null;
             const y = cy + (s.y - cy) * p;
-            const w = 60 + (s.w - 60) * p, h = 40 + (s.h - 40) * p;
+            const w = 64 + (s.w - 64) * p, h = w * 9 / 16;    // siempre 16:9 mientras crece
             return (
-              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 - s.level }}>
-                <Img src={staticFile(images[i % images.length])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 + s.level }}>
+                {face(images[i % images.length], h)}
               </div>
             );
           })}

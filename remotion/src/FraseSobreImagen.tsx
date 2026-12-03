@@ -30,7 +30,7 @@ const POP = Easing.bezier(0.34, 1.56, 0.64, 1);
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 export const FraseSobreImagen: React.FC<FraseSobreImagenProps> = ({
-  image = "fotos/sobre-mi.jpg", top = "Vista.", bottom = "Valorada.", color = "#FFFFFF",
+  image = "carrusel/foto.jpg", top = "Vista.", bottom = "Valorada.", color = "#FFFFFF",
   logo = "carrusel/miiles.svg", logoColor = "#FFFFFF", logoBg = "#4059F1", font = "fonts/Manrope.woff2",
 }) => {
   const frame = useCurrentFrame();
