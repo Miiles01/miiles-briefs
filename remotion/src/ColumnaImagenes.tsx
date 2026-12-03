@@ -86,7 +86,7 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
   // El logo sale al final, cuando ya están todas las fotos; las palabras salen de detrás de él
   const logoIn = interpolate(frame, [26, 38], [0, 1], { ...cl, easing: POP });   // cuando ya casi están las 6 fotos
   const words = interpolate(frame, [32, 52], [0, 1], { ...cl, easing: EASE });
-  const breathe = interpolate(frame, [32, 118], [1, 1.065], { ...cl, easing: Easing.inOut(Easing.sin) });  // zoom lento y poquito hacia «Crea · libre» desde que salen las palabras
+  const breathe = interpolate(frame, [0, 118], [1, 1.08], cl);  // zoom lento y poquito hacia el centro («Crea · libre») desde el inicio
 
   // Contenido de una tira: foto, o color con ícono centrado
   const face = (it: ColumnaItem, h: number) => (
