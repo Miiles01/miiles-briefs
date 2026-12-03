@@ -37,12 +37,12 @@ const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // Tamaños finales de las fotos, todas en 16:9 (no se recortan): de afuera hacia el centro
 const STRIPS = [
-  { w: 820, h: Math.round(820 * 9 / 16) },
-  { w: 600, h: Math.round(600 * 9 / 16) },
-  { w: 420, h: Math.round(420 * 9 / 16) },
+  { w: 960, h: Math.round(960 * 9 / 16) },   // las de afuera pueden salirse un poco del cuadro
+  { w: 700, h: Math.round(700 * 9 / 16) },
+  { w: 470, h: Math.round(470 * 9 / 16) },
 ];
 const OVERLAP = 0.3; // cada foto se monta sobre la de afuera un 30 % de su alto
-const MID = 170; // alto del renglón del logo
+const MID = 330; // alto del renglón del logo (con aire arriba y abajo; empuja las fotos hacia las orillas)
 
 export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
   images = [
@@ -124,7 +124,7 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
           {slots.map((s, i) => {
             // Salen por pares desde el centro (las de afuera primero): chiquitas, viajan a su
             // lugar y crecen en el camino. Las de adentro quedan encima de las de afuera (se montan una sobre otra).
-            const delay = (STRIPS.length - 1 - s.level) * 7;
+            const delay = s.level * 7;                        // level 0 = la de afuera (la más grande): sale primero
             const p = interpolate(frame, [2 + delay, 22 + delay], [0, 1], { ...cl, easing: EASE });
             if (p <= 0) return null;
             const y = cy + (s.y - cy) * p;
