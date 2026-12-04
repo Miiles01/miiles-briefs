@@ -30,6 +30,7 @@ Todas están en `~/Code/miiles-briefs/public/<carpeta>/` y en vivo en `https://w
 | V23 | Diana | "Studio": estilo de app de diseño, cuadrícula, cursores con nombre | Gambarino + Manrope | Creadoras tech/diseño |
 | **V24** | Laura | casamomo.at: portada que crece, baraja de videos, rueda de nichos | Melodrama + Helvetica | **Poco material: 3–8 piezas** (base de Luciana) |
 | V25 | Laura | Presentación con ScrollSmoother, slider escalado, ~44 medios | Advercase + Helvetica | **Mucho material** |
+| V26 | Laura | Home de miiles.app hecho plantilla (React): Sobre mí grande, rueda de tarjetas tipo V17, carrusel con desvanecidos, Pauta y Sobre mí que tapan la sección anterior, footer revelado con scale slider | Inter Tight 500 + Inter (como V17) | En construcción; **no** está en miiles.app |
 
 ## Desde cuál partir (recomendación de Claude)
 
