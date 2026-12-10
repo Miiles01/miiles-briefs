@@ -6,9 +6,9 @@
      Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
      archivo en src/ y registra una <Composition>. Duración: stickyGridDuration(props).
    - Las columnas de fotos entran (una desde arriba, la otra desde
-     abajo), luego la cuadrícula hace zoom: las columnas de los lados se van hacia
-     afuera y la del centro se abre, y aparece la frase sola en medio. Al final regresa
-     (sirve como bucle).
+     abajo), luego la cuadrícula hace zoom rápido y con ease: las columnas de los lados se
+     van hacia afuera y la del centro se abre. Cuando ya hay espacio libre al centro, la
+     frase entra línea por línea (sube desde una máscara). Al final regresa (sirve como bucle).
    - "items": 12 fotos (3 columnas × 4 filas) o tarjetas de color con ícono.
    - Ajustes:
      · text: frase (líneas con "\n"), color, background (blanco por defecto)
@@ -16,7 +16,8 @@
      · zoom: cuánto se acerca la cuadrícula (2.05 como el original)
      · stretch: qué tan lento va (2.6 = cada segundo del original dura 2.6 s)
      · hold: cuadros de pausa con la frase sola; loop: true para regresar al inicio
-   - No cambies las curvas (power1.inOut / power3.inOut) salvo que el usuario lo pida.
+   - Curvas: power1.inOut para la entrada de las fotos y una expo.inOut para el zoom
+     (rápido en medio, suave al arrancar y al frenar); la frase entra con power3.out.
    - Para renderizar: npx remotion render src/index.ts <Id> out/video.mp4
    ========================================================================== */
 // Cuadrícula que se abre (Remotion) · Miiles Estudio · inspirado en "Sticky Grid Scroll" de Théo Plawinski (Codrops)
@@ -38,10 +39,13 @@ export type StickyGridProps = {
 };
 
 const P1 = Easing.bezier(0.45, 0, 0.55, 1);  // power1.inOut
-const P3 = Easing.bezier(0.65, 0, 0.35, 1);  // power3.inOut
+const RAPIDO = Easing.bezier(0.83, 0, 0.17, 1);  // expo.inOut: el zoom y la apertura van rápidos con ease
+const SALE = Easing.bezier(0.22, 1, 0.36, 1);     // power3.out: entrada de la frase
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ZOOM_AT = 0.62; // el zoom espera a que la cuadrícula esté completa (en el original se enciman por el scroll)
-const TL = ZOOM_AT + 1; // largo de la línea de tiempo (s)
+const ZD = 0.5;          // duración del zoom (s de la línea de tiempo; × stretch en el video)
+const TEXTO_AT = ZOOM_AT + ZD * 0.95;   // la frase espera a que el centro ya esté abierto
+const TL = TEXTO_AT + 0.55;             // largo de la línea de tiempo (s)
 
 export function stickyGridDuration(p: Partial<StickyGridProps>) {
   const run = TL * (p.stretch ?? 2.6) * 30, hold = p.hold ?? 50;
@@ -68,20 +72,29 @@ export const StickyGrid: React.FC<StickyGridProps> = ({
   if (loop && f > run + hold) f = Math.max(0, run - (f - run - hold));
   const t = Math.max(0, Math.min(run, f)) / (stretch * fps);
 
-  // Cuadrícula 3 × 4 cuadrada, centrada
+  // Cuadrícula 3 × 4 cuadrada, centrada. En 16:9 la celda sale del alto (así entra entera y el
+  // zoom la deja grande) y las columnas de los lados se abren un poco menos, para que no se corten.
+  const apaisado = width > height;
   const cols = 3, rows = 4, colGap = 30, rowGap = 38;
-  const gw = width - 80, cell = (gw - colGap * (cols - 1)) / cols;
+  const gw = apaisado ? cols * Math.round(((height - rowGap * (rows - 1)) / rows) * 0.91) + colGap * (cols - 1) : width - 80;
+  const cell = (gw - colGap * (cols - 1)) / cols;
   const gh = rows * cell + rowGap * (rows - 1);
   const dy = height - (height - gh) / 2; // distancia para empezar fuera de cuadro
 
-  // Zoom (dura 1 s)
-  const zt = clamp((t - ZOOM_AT) / 1);
-  const z = P3(zt);
-  const scale = 1 + (zoom - 1) * z;
-  const centerSplit = P1(clamp((t - ZOOM_AT - 0.5) / 0.5)); // la columna del centro se abre (0.5 s, "-=0.5")
+  // Zoom rápido con ease; la columna del centro se abre durante la segunda mitad
+  const z = RAPIDO(clamp((t - ZOOM_AT) / ZD));
+  // 16:9: la celda ya es casi el doble de grande que en vertical, así que el zoom final es más corto
+  // (las fotos quedan del mismo tamaño que se ven hoy) y ninguna de las que flanquean la frase se corta.
+  const zoomL = apaisado ? 1.35 : zoom;   // 16:9: zoom final más corto para que la frase respire
+  const scale = 1 + (zoomL - 1) * z;
+  const centerSplit = RAPIDO(clamp((t - ZOOM_AT - ZD * 0.3) / (ZD * 0.6)));
+  const push = apaisado ? 85 : 40;   // cuánto se abren las columnas de los lados (más separación del texto en 16:9)
+  // 16:9: la frase entra acercándose un poco (zoom hacia el texto)
+  const textZoom = apaisado ? 0.94 + 0.08 * SALE(clamp((t - TEXTO_AT) / 0.5)) : 1;
 
   const lines = text.split("\n");
-  const titleIn = clamp((t - ZOOM_AT - 0.45) / 0.4); // la frase aparece cuando el centro se abre
+  // cada línea sube desde su máscara, escalonada, cuando ya hay espacio libre
+  const lineaIn = (k: number) => SALE(clamp((t - TEXTO_AT - k * 0.07) / 0.32));
   return (
     <AbsoluteFill style={{ background, overflow: "hidden" }}>
       <div style={{ position: "absolute", left: (width - gw) / 2, top: (height - gh) / 2, width: gw, height: gh, transform: `scale(${scale})`, transformOrigin: "50% 50%" }}>
@@ -93,9 +106,9 @@ export const StickyGrid: React.FC<StickyGridProps> = ({
           const rt = P1(clamp((t - order * 0.06) / 0.5));
           let y = (1 - rt) * dy * (fromTop ? -1 : 1) / scale;
           let xPct = 0, yPct = 0;
-          if (c === 0) xPct = -40 * z;
-          if (c === 2) xPct = 40 * z;
-          if (c === 1) yPct = (r < rows / 2 ? -1 : 1) * 40 * centerSplit;
+          if (c === 0) xPct = -push * z;
+          if (c === 2) xPct = push * z;
+          if (c === 1) yPct = (r < rows / 2 ? -1 : 1) * (apaisado ? 105 : 70) * centerSplit;
           return (
             <div key={i} style={{
               position: "absolute", left: c * (cell + colGap), top: r * (cell + rowGap), width: cell, height: cell, overflow: "hidden",
@@ -108,9 +121,17 @@ export const StickyGrid: React.FC<StickyGridProps> = ({
         })}
       </div>
       {/* La frase va encima, al centro (dentro de la zona segura de Reels / TikTok) */}
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: "0 200px", opacity: P1(titleIn) }}>
-        <div style={{ textAlign: "center", color, fontFamily: family, fontWeight: 600, fontSize, lineHeight: 1.08, letterSpacing: "-0.03em" }}>
-          {lines.map((l, i) => <div key={i}>{l}</div>)}
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: "0 200px" }}>
+        <div style={{ textAlign: "center", color, fontFamily: family, fontWeight: 600, fontSize, lineHeight: 1.08, letterSpacing: "-0.03em", transform: `scale(${textZoom})` }}>
+          {lines.map((l, i) => {
+            const k = lineaIn(i);
+            return (
+              // máscara con aire arriba y abajo para que no se corten acentos ni letras que bajan
+              <div key={i} style={{ overflow: "hidden", padding: "0.12em 0.05em 0.22em", margin: "-0.12em -0.05em -0.22em" }}>
+                <div style={{ transform: `translateY(${(1 - k) * 115}%)` }}>{l}</div>
+              </div>
+            );
+          })}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
