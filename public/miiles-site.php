@@ -100,6 +100,28 @@ function miiles_seo($html, $path) {
     . '@media print{.miiles-hecho{display:none}}</style>';
   return preg_match('#</body>#i', $html) ? preg_replace('#</body>#i', $badge . '</body>', $html, 1) : $html . $badge;
 }
+// Lista de páginas de creadores para el sitemap (fuera de public_html, no se ve desde internet).
+// Se anota cada portada que se entrega bien y sin texto de ejemplo; se borra si la página ya no existe.
+function miiles_registro($usuario, $agregar) {
+  if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,39}$/', $usuario)) return;
+  $archivo = dirname(__DIR__) . '/miiles-paginas.json';
+  $fp = @fopen($archivo, 'c+');
+  if (!$fp) return;
+  if (flock($fp, LOCK_EX)) {
+    $datos = json_decode(stream_get_contents($fp) ?: '{}', true);
+    if (!is_array($datos)) $datos = [];
+    $hoy = gmdate('Y-m-d');
+    $antes = isset($datos[$usuario]) ? $datos[$usuario] : null;
+    if ($agregar) { if (!isset($datos[$usuario])) $datos[$usuario] = $hoy; } else unset($datos[$usuario]);   // fecha = primera vez que se vio publicada
+    if ($antes !== (isset($datos[$usuario]) ? $datos[$usuario] : null)) {
+      ksort($datos);
+      ftruncate($fp, 0); rewind($fp);
+      fwrite($fp, json_encode($datos, JSON_PRETTY_PRINT));
+    }
+    flock($fp, LOCK_UN);
+  }
+  fclose($fp);
+}
 $path = isset($_GET['miiles_path']) ? $_GET['miiles_path'] : '';
 if (!preg_match('#^[A-Za-z0-9][A-Za-z0-9._/-]{0,250}$#', $path) || strpos($path, '..') !== false) {
   miiles_not_found();
@@ -111,7 +133,9 @@ if ($res === false) { http_response_code(502); echo 'No se pudo cargar la págin
 $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
 curl_close($ch);
-if ($status == 404) miiles_not_found();   // la página del usuario no existe
+$portada = preg_match('#^[a-z0-9][a-z0-9_-]{0,39}/?(index\.html?)?$#i', $path);
+$usuarioPag = strtolower(explode('/', trim($path, '/'))[0]);
+if ($status == 404) { if ($portada) miiles_registro($usuarioPag, false); miiles_not_found(); }   // la página del usuario no existe
 $headers = substr($res, 0, $headerSize);
 $body = substr($res, $headerSize);
 http_response_code($status);
@@ -121,7 +145,10 @@ foreach (explode("\r\n", $headers) as $line) {
   if (stripos($line, 'Location:') === 0) header('Location: ' . trim(substr($line, 9)));
   if (stripos($line, 'Cache-Control:') === 0) header($line);
 }
-if (stripos($type, 'text/html') === 0) $body = miiles_seo($body, $path);
+if (stripos($type, 'text/html') === 0) {
+  $body = miiles_seo($body, $path);
+  if ($portada && $status == 200) miiles_registro($usuarioPag, strpos($body, 'content="noindex') === false);
+}
 header('Content-Type: ' . $type);
 header('X-Content-Type-Options: nosniff');
 echo $body;

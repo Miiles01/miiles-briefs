@@ -1,24 +1,16 @@
 <?php
-// Sitemap de las páginas que publican los creadores con miiles.app (wearemiiles.com/<usuario>/).
-// Se sirve en /sitemap-creadores.xml. Lee la lista de la función pública list_published_sites
-// (solo rutas y fechas de páginas publicadas). Si todavía no existe, devuelve un sitemap vacío.
-$api = 'https://iobgtqomewcnhayoyzhb.supabase.co/rest/v1/rpc/list_published_sites';
-$key = 'sb_publishable_GOIIP_O0Vd9FyehkuJAEjQ_ERym4dV8'; // llave pública (la misma que usa miiles.app en el navegador)
+// Sitemap de las páginas que publican los creadores (wearemiiles.com/<usuario>/).
+// Lo arma miiles-site.php: cada vez que entrega una portada publicada y sin texto de ejemplo la
+// anota en ../miiles-paginas.json (fuera de public_html); si la página deja de existir, la quita.
 header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=3600');
-$ch = curl_init($api);
-curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => '{}', CURLOPT_TIMEOUT => 15,
-  CURLOPT_HTTPHEADER => ['apikey: ' . $key, 'Authorization: Bearer ' . $key, 'Content-Type: application/json']]);
-$res = curl_exec($ch);
-$ok = curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200;
-curl_close($ch);
-$filas = $ok ? json_decode($res, true) : [];
-if (!is_array($filas)) $filas = [];
+$archivo = dirname(__DIR__) . '/miiles-paginas.json';
+$datos = is_readable($archivo) ? json_decode((string) file_get_contents($archivo), true) : [];
+if (!is_array($datos)) $datos = [];
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-foreach ($filas as $f) {
-  $ruta = isset($f['path']) ? strtolower(trim($f['path'], '/')) : '';
-  if (!preg_match('#^[a-z0-9][a-z0-9_-]{0,39}(/[a-z0-9][a-z0-9_-]{0,39})?0', $ruta)) continue;
-  $fecha = isset($f['updated_at']) ? substr($f['updated_at'], 0, 10) : '';
-  echo "  <url>\n    <loc>https://wearemiiles.com/" . $ruta . "/</loc>\n" . ($fecha ? "    <lastmod>" . $fecha . "</lastmod>\n" : '') . "  </url>\n";
+foreach ($datos as $usuario => $fecha) {
+  if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,39}$/', $usuario)) continue;
+  $f = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $fecha) ? "    <lastmod>$fecha</lastmod>\n" : '';
+  echo "  <url>\n    <loc>https://wearemiiles.com/$usuario/</loc>\n$f  </url>\n";
 }
 echo "</urlset>\n";
