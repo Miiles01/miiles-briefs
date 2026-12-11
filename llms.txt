@@ -1,0 +1,57 @@
+# Miiles
+
+> Miiles es un estudio creativo y tecnológico de México: diseña marcas, sitios web y agentes con inteligencia artificial, y creó miiles.app, una plataforma con IA para creadores de contenido, diseñadores y creativos.
+
+Miiles tiene dos sitios oficiales:
+- https://wearemiiles.com: el estudio (portafolio de marcas, sitios web y agentes con IA) y las páginas que publican los creadores con miiles.app, en direcciones como https://wearemiiles.com/usuario.
+- https://miiles.app: la plataforma con IA para creadores de contenido, diseñadores y creativos.
+
+## Qué ofrece miiles.app
+- Portafolios y páginas: Plantillas para armar tu portafolio de creadora o creador y publicarlo en wearemiiles.com/tu-usuario.
+- Estudio de animaciones: Animaciones de video listas para copiar como prompt en Claude, ChatGPT, Gemini o Cursor, en vertical 9:16 y horizontal 16:9.
+- Arquitectura algorítmica: Tableros para planear contenido con lo que funciona en TikTok, Reels y YouTube, con ayuda de la IA.
+- Conector con tu IA: Conecta Miiles con Claude o ChatGPT para crear, guardar y publicar tus páginas desde el chat.
+
+## Preguntas frecuentes
+### ¿Qué es Miiles?
+Miiles es un estudio creativo y tecnológico de México: diseña marcas, sitios web y agentes con inteligencia artificial, y creó miiles.app, una plataforma con IA para creadores de contenido, diseñadores y creativos.
+
+### ¿Qué es miiles.app?
+Es la plataforma de Miiles para creadores de contenido, diseñadores y creativos. Reúne portafolios y plantillas, un estudio de animaciones de video que se copian como prompt para tu asistente de IA, tableros para planear contenido y un conector para usar Miiles desde Claude o ChatGPT.
+
+### ¿Qué hace el estudio Miiles?
+Diseñamos identidad de marca, desarrollamos sitios web y tiendas en línea, y construimos agentes y embudos con inteligencia artificial para marcas en México y Latinoamérica. Puedes ver los proyectos en wearemiiles.com/trabajo.
+
+### ¿Qué es wearemiiles.com?
+Es el sitio del estudio Miiles: aquí mostramos nuestro trabajo y aquí viven las páginas que los creadores publican con miiles.app, en direcciones como wearemiiles.com/tu-usuario.
+
+### ¿Miiles funciona con ChatGPT y Claude?
+Sí. Miiles tiene un conector (MCP) para Claude y ChatGPT: desde el chat puedes ver las plantillas, crear tu página, guardarla como borrador y publicarla cuando lo confirmes.
+
+### ¿Cuánto cuesta Miiles?
+Puedes crear tu cuenta gratis en miiles.app. Hay planes de pago para las funciones avanzadas; los precios están en miiles.app/es/precios.
+
+## Páginas
+- [Portada del estudio](https://wearemiiles.com/)
+- [Portafolio](https://wearemiiles.com/trabajo/)
+- [Tapp Telcel](https://wearemiiles.com/trabajo/tapp-telcel/): Diseño UI y UX integral para onboarding, adquisición de eSIM y gestión de línea.
+- [Naabi Kanabi](https://wearemiiles.com/trabajo/naabi-kanabi/): Diseño de experiencia y branding para productos de bienestar natural.
+- [Tulum](https://wearemiiles.com/trabajo/tulum/): Desarrollo de identidad visual y diseño estratégico.
+- [Tularosa](https://wearemiiles.com/trabajo/tularosa/): Estrategia visual y comunicación para hospitality y gastronomía.
+- [ERPXtender](https://wearemiiles.com/trabajo/erpxtender/): Consultoría de marca y diseño de interfaz para ERP de alto rendimiento.
+- [Mar & Vic](https://wearemiiles.com/trabajo/mar-vic/): Branding sofisticado y ecosistema e-commerce para diseño de interiores.
+- [Original — Salon de Barbier](https://wearemiiles.com/trabajo/original/): Dirección de arte y diseño web orientado a reservas y conversión.
+- [Virreinal Tepeyac](https://wearemiiles.com/trabajo/virreinal-tepeyac/): Construcción de marca y diseño web para un venue boutique de alto calibre.
+- [Miiles AI](https://wearemiiles.com/trabajo/miiles/): Plataforma de gestión de talento y reclutamiento inteligente.
+- [Colorfit](https://wearemiiles.com/trabajo/colorfit/): Identidad visual y branding para marca de moda y fitness contemporánea.
+- [Jambú](https://wearemiiles.com/trabajo/jambu/): Rediseño de identidad y packaging inspirado en la riqueza natural.
+- [The Decant Society](https://wearemiiles.com/trabajo/the-decant-society/): Identidad de marca sofisticada y plataforma e-commerce para perfumería premium.
+- [Blog](https://wearemiiles.com/blog/)
+- [miiles.app](https://miiles.app/)
+- [Documentación de miiles.app](https://miiles.app/es/docs)
+- [Precios](https://miiles.app/es/precios)
+
+## Redes
+- https://www.instagram.com/miiles.studio/
+- https://www.tiktok.com/@miiles.studio
+- https://www.youtube.com/@MiilesAI/shorts
