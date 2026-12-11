@@ -14,8 +14,18 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^(index|app)\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule . /app.html [L]
+</IfModule>
+
+# === SEO: fuera de Google lo privado y las plantillas de ejemplo ===
+# Briefs y admin son para clientes; ugc-vN y plantilla-01 son modelos con personas de ejemplo
+# (Laura, Diana…), no creadoras reales. Siguen funcionando, solo no se indexan.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(ugc-v[0-9]+|plantilla-01|briefs|brief|admin)(/|$)" MIILES_NOINDEX
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, follow" env=MIILES_NOINDEX
 </IfModule>

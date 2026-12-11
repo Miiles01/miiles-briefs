@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Palette, Globe, Bot } from "lucide-react";
+import { ArrowUpRight, Palette, Globe, Bot, Plus } from "lucide-react";
+import { APP, APP_FUNCIONES, DEFINICION, FAQ } from "../../data/sobreMiiles";
 import LandingNavbar from "../Shared/LandingNavbar";
 import LandingFooter from "../Shared/LandingFooter";
 import PortfolioSmoothScroll from "../Portfolio/PortfolioSmoothScroll";
@@ -227,6 +228,75 @@ export const HomePage = () => {
                   </h3>
                   <p className="mt-4 text-[15px] font-light leading-relaxed text-black/70">{desc}</p>
                 </motion.article>
+              ))}
+            </div>
+          </section>
+
+          {/* Qué es Miiles: el estudio y la app (lo leen Google y las IAs) */}
+          <section id="que-es-miiles" className="px-6 md:px-12 lg:px-20 container mx-auto py-20 md:py-32">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fadeUp}
+              className="max-w-3xl mb-12 md:mb-16"
+            >
+              <h2 className="text-5xl md:text-7xl font-normal tracking-tight leading-[1.05] text-black [text-wrap:balance]">
+                ¿Qué es <span style={welth}>Miiles</span>?
+              </h2>
+              <p className="mt-6 text-base md:text-xl font-light leading-relaxed text-black/70 [text-wrap:pretty]">{DEFINICION}</p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {APP_FUNCIONES.map(({ titulo, texto }, i) => (
+                <motion.article
+                  key={titulo}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-60px" }}
+                  variants={fadeUp}
+                  custom={i}
+                  className="rounded-[2.5rem] bg-[#F5F5F8] p-8 flex flex-col"
+                >
+                  <h3 className="text-2xl font-normal tracking-tight leading-tight text-black">{titulo}</h3>
+                  <p className="mt-4 text-[15px] font-light leading-relaxed text-black/70">{texto}</p>
+                </motion.article>
+              ))}
+            </div>
+
+            <div className="mt-10">
+              <a
+                href={APP}
+                className="group inline-flex items-center gap-2 rounded-full bg-black text-white px-8 py-4 text-sm font-normal hover:scale-[1.03] active:scale-[0.97] transition-transform duration-300"
+              >
+                Conoce miiles.app
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </section>
+
+          {/* Preguntas frecuentes */}
+          <section id="preguntas" className="px-6 md:px-12 lg:px-20 container mx-auto py-20 md:py-28">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fadeUp}
+              className="max-w-3xl mb-10 md:mb-14"
+            >
+              <h2 className="text-5xl md:text-7xl font-normal tracking-tight leading-[1.05] text-black [text-wrap:balance]">
+                Preguntas <span style={welth}>frecuentes</span>
+              </h2>
+            </motion.div>
+            <div className="max-w-4xl">
+              {FAQ.map(({ q, a }) => (
+                <details key={q} className="group border-t border-[#E5E7EB] py-6 last:border-b">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl md:text-2xl font-normal tracking-tight text-black [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <Plus className="w-5 h-5 shrink-0 transition-transform duration-300 group-open:rotate-45" strokeWidth={1.5} />
+                  </summary>
+                  <p className="mt-4 max-w-3xl text-[15px] md:text-base font-light leading-relaxed text-black/70">{a}</p>
+                </details>
               ))}
             </div>
           </section>
