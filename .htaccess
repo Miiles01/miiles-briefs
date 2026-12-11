@@ -1,3 +1,9 @@
+# === Sitemap de las páginas de los creadores (lo arma sitemap-creadores.php) ===
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^sitemap-creadores\.xml$ /sitemap-creadores.php [L]
+</IfModule>
+
 # === Miiles: páginas de usuarios (wearemiiles.com/<usuario>) ===
 # Va antes de las reglas de Miiles Briefs. Solo aplica cuando la dirección no es un
 # archivo o carpeta real y tampoco es una ruta de la app de Briefs (React).
