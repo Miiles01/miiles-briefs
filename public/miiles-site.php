@@ -66,11 +66,10 @@ a.btn.ghost:hover{background:#E8ECFE}
 HTML;
   exit;
 }
-// SEO y pie «Hecho con Miiles» para las páginas de los creadores (solo HTML).
+// SEO para las páginas de los creadores (solo HTML).
 // - canonical, og:url y og:site_name si la página no los trae
 // - noindex si todavía tiene el texto de ejemplo de la plantilla (Laura, Diana…), para que Google no
 //   indexe un portafolio a medias; en cuanto el creador pone su nombre, se indexa solo
-// - un botón pequeño «Hecho con Miiles» que enlaza a miiles.app
 function miiles_seo($html, $path) {
   $partes = explode('/', trim($path, '/'));
   $usuario = strtolower($partes[0]);
@@ -90,15 +89,8 @@ function miiles_seo($html, $path) {
   }
   $html = preg_match('#</head>#i', $html) ? preg_replace('#</head>#i', $head . '</head>', $html, 1) : $head . $html;
 
-  $href = 'https://miiles.app/?utm_source=wearemiiles&utm_medium=badge&utm_campaign=' . rawurlencode($usuario);
-  $badge = '<a href="' . $e($href) . '" class="miiles-hecho" aria-label="Hecho con Miiles">'
-    . '<span>Hecho con</span><img src="https://wearemiiles.com/logotipo.svg" alt="Miiles" width="52" height="14"></a>'
-    . '<style>.miiles-hecho{position:fixed;right:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;'
-    . 'padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #E5E7EB;color:#111;text-decoration:none;'
-    . 'font:400 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:0;opacity:.94;transition:opacity .2s}'
-    . '.miiles-hecho:hover{opacity:1}.miiles-hecho img{display:block;height:12px;width:auto}'
-    . '@media print{.miiles-hecho{display:none}}</style>';
-  return preg_match('#</body>#i', $html) ? preg_replace('#</body>#i', $badge . '</body>', $html, 1) : $html . $badge;
+  // Sin marca de agua: Manuel no quiere el botón «Hecho con Miiles» en los portafolios (2026-12-15).
+  return $html;
 }
 // Lista de páginas de creadores para el sitemap (fuera de public_html, no se ve desde internet).
 // Se anota cada portada que se entrega bien y sin texto de ejemplo; se borra si la página ya no existe.
